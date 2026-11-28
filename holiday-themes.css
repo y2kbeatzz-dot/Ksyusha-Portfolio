@@ -1,0 +1,32 @@
+/* Optional seasonal palettes. Original palette variables are never overwritten in JavaScript. */
+body[data-kx-holiday="winter"]:not(.dark){--bg:#e9f3f2!important;--ink:#183b38!important;--muted:#47615f!important;--line:#afccc9!important;--panel:#d7e9e7!important;--accent:#08745f!important;--bright:#a9e6eb!important;--paper:#f9fdfd!important;--holiday-glow:#85d3e8;--holiday-secondary:#d6b66d}
+body[data-kx-holiday="winter"].dark{--bg:#102e30!important;--ink:#e8f9f5!important;--muted:#b4d2d0!important;--line:#385b5c!important;--panel:#214547!important;--accent:#8fe4d1!important;--bright:#afeafa!important;--paper:#153a3c!important;--holiday-glow:#85d3e8;--holiday-secondary:#d6b66d}
+body[data-kx-holiday="halloween"]:not(.dark){--bg:#f8e9df!important;--ink:#4b293b!important;--muted:#795061!important;--line:#dcb9a7!important;--panel:#eed6e5!important;--accent:#a14420!important;--bright:#edaa64!important;--paper:#fff7ed!important;--holiday-glow:#e88941;--holiday-secondary:#9e71d8}
+body[data-kx-holiday="halloween"].dark{--bg:#29172e!important;--ink:#ffe9d4!important;--muted:#d3b9d8!important;--line:#684660!important;--panel:#432747!important;--accent:#ffac63!important;--bright:#a885ef!important;--paper:#38213b!important;--holiday-glow:#e88941;--holiday-secondary:#9e71d8}
+body[data-kx-holiday="valentine"]:not(.dark){--bg:#fbe9ee!important;--ink:#622c43!important;--muted:#835066!important;--line:#e4b9c8!important;--panel:#f4d3df!important;--accent:#ad3b68!important;--bright:#f9b5ca!important;--paper:#fff7fa!important;--holiday-glow:#ee91b3;--holiday-secondary:#dca892}
+body[data-kx-holiday="valentine"].dark{--bg:#3c2031!important;--ink:#ffeaf1!important;--muted:#d9b1c4!important;--line:#73445c!important;--panel:#532c41!important;--accent:#ff9fbe!important;--bright:#e5a789!important;--paper:#49263a!important;--holiday-glow:#ee91b3;--holiday-secondary:#dca892}
+body[data-kx-holiday="newyear"]:not(.dark){--bg:#f4eee0!important;--ink:#423a24!important;--muted:#696044!important;--line:#d7c8a3!important;--panel:#eee2c4!important;--accent:#856219!important;--bright:#e5c77a!important;--paper:#fffdf5!important;--holiday-glow:#e6c36a;--holiday-secondary:#a7d5bc}
+body[data-kx-holiday="newyear"].dark{--bg:#26342f!important;--ink:#f8efd7!important;--muted:#c7c9ae!important;--line:#59634d!important;--panel:#39483c!important;--accent:#e8c77a!important;--bright:#9fddbc!important;--paper:#303e34!important;--holiday-glow:#e6c36a;--holiday-secondary:#a7d5bc}
+
+body[data-kx-holiday]:not(.kx-wallpaper).kx-holiday-backdrop{background:radial-gradient(ellipse at 85% 5%,color-mix(in srgb,var(--holiday-glow) 30%,transparent),transparent 45%),radial-gradient(ellipse at 12% 60%,color-mix(in srgb,var(--holiday-secondary) 21%,transparent),transparent 45%),linear-gradient(145deg,var(--paper),var(--bg) 55%,var(--panel))!important;background-attachment:fixed!important}
+body[data-kx-holiday] .kx-card-dialog{border-color:color-mix(in srgb,var(--holiday-glow) 45%,var(--line))!important}
+body[data-kx-holiday]:not(.rgb-mode) .brand span,body[data-kx-holiday]:not(.rgb-mode) .section-head>span{text-shadow:0 0 18px color-mix(in srgb,var(--holiday-glow) 45%,transparent)}
+#kxHolidaySettings{border:1px solid var(--line);border-radius:20px;padding:15px;margin:16px 0;min-width:0;color:var(--ink);background:color-mix(in srgb,var(--panel) 45%,var(--paper));}
+#kxHolidaySettings legend{font-size:14px;font-weight:750;padding:0 7px}
+#kxHolidaySettings .holiday-description{font-size:12px;line-height:1.5;color:var(--muted);margin:0 0 8px}
+#kxHolidaySettings label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;min-width:0}
+#kxHolidaySettings select{max-width:58%;min-height:42px;border:1px solid var(--line);border-radius:12px;padding:7px;background:var(--paper);color:var(--ink);font-size:13px}
+#kxHolidaySettings .holiday-preview{display:flex;align-items:center;gap:9px;padding:10px 0;flex-wrap:wrap}
+#kxHolidaySettings .holiday-swatches{display:flex;gap:4px}
+#kxHolidaySettings .holiday-swatches i{width:17px;height:17px;border:1px solid var(--line);border-radius:50%}
+#kxHolidaySettings .holiday-status{font-size:12px;color:var(--muted)}
+#kxHolidayParticles{position:fixed;inset:0;pointer-events:none!important;overflow:hidden;z-index:2;contain:strict;user-select:none}
+#kxHolidayParticles[hidden]{display:none!important}
+#kxHolidayParticles i{position:absolute;top:-36px;left:var(--holiday-x);font:normal var(--holiday-size)/1 system-ui;color:var(--holiday-particle-color);opacity:0;animation:kxHolidayFall var(--holiday-duration) linear var(--holiday-delay) infinite;pointer-events:none}
+@keyframes kxHolidayFall{0%{transform:translate3d(0,-15px,0) rotate(0deg);opacity:0}12%{opacity:.55}85%{opacity:.55}100%{transform:translate3d(var(--holiday-drift),calc(100vh + 80px),0) rotate(280deg);opacity:0}}
+body[data-kx-holiday="halloween"] #kxHolidayParticles i{animation-name:kxHolidayFloat}
+@keyframes kxHolidayFloat{0%{transform:translate3d(0,calc(100vh + 80px),0) rotate(-15deg);opacity:0}15%{opacity:.35}85%{opacity:.35}100%{transform:translate3d(var(--holiday-drift),-30px,0) rotate(20deg);opacity:0}}
+body[data-kx-holiday="newyear"] #kxHolidayParticles i{animation-timing-function:ease-in-out}
+body.kx-holiday-paused #kxHolidayParticles i{animation-play-state:paused}
+@media(max-width:600px){#kxHolidaySettings{padding:11px}body[data-kx-holiday]:not(.kx-wallpaper).kx-holiday-backdrop{background-attachment:scroll!important}}
+@media(prefers-reduced-motion:reduce){#kxHolidayParticles{display:none!important}}
