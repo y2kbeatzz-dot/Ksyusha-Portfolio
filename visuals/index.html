@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music Visuals · Ksyusha</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8f1e8;color:#163c32;font:16px system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:clamp(18px,4vw,52px)}a{color:inherit}h1{font-size:clamp(44px,8vw,84px);letter-spacing:-.07em;margin:32px 0 18px;font-weight:560}.stage{aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:22px;background:radial-gradient(ellipse at bottom,#164d48,#101d2a)}canvas,video{position:absolute;width:100%;height:100%;inset:0}video{object-fit:contain}canvas{pointer-events:none}.controls,.effects{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0}button,.upload{font:inherit;color:inherit;background:#f6faf4;border:1px solid #a6beb0;border-radius:24px;padding:9px 15px;cursor:pointer}.upload{position:relative}.upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.upload:focus-within,button:focus-visible{outline:3px solid #298969}button[aria-pressed=true],#demo{background:#155443;color:white}audio{width:100%}#track{overflow-wrap:anywhere}label input[type=range]{vertical-align:middle;accent-color:#176c55}h2{font-size:20px}button:disabled{opacity:.6}
+</style>
+<main><a href="../">← Ksyusha’s portfolio</a><h1>Music Visuals</h1>
+<div class="stage"><video id="video" playsinline hidden></video><canvas aria-label="Music-reactive visuals"></canvas></div>
+<div class="controls"><button id="demo">Play EDM beat</button><label class="upload">Open audio or video<input type="file" accept="audio/*,video/*" aria-label="Open audio or video"></label></div>
+<p id="track" role="status">Play the beat or choose a file from your device.</p><audio id="audio" controls hidden></audio>
+<h2>Choose an effect</h2><div class="effects" aria-label="Visual effects"></div><label>Intensity <input id="intensity" type="range" min="0" max="100" value="55"></label></main>
+<script src="studio.js"></script></html>
