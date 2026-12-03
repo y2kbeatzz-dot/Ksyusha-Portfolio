@@ -30,3 +30,20 @@ body[data-kx-holiday="newyear"] #kxHolidayParticles i{animation-timing-function:
 body.kx-holiday-paused #kxHolidayParticles i{animation-play-state:paused}
 @media(max-width:600px){#kxHolidaySettings{padding:11px}body[data-kx-holiday]:not(.kx-wallpaper).kx-holiday-backdrop{background-attachment:scroll!important}}
 @media(prefers-reduced-motion:reduce){#kxHolidayParticles{display:none!important}}
+
+/* Layered seasonal ambience, isolated from wallpaper and interactive controls. */
+body[data-kx-holiday="christmas"]{--holiday-glow:#a5e7ff;--holiday-secondary:#e8bf72;--accent:#218659!important}
+body[data-kx-holiday="christmas"].dark{--accent:#91efba!important}
+body[data-kx-holiday="spring"]{--holiday-glow:#b7e6b3;--holiday-secondary:#e9a8d4}
+body[data-kx-holiday="summer"]{--holiday-glow:#68dfcf;--holiday-secondary:#ffe3a0}
+body[data-kx-holiday="autumn"]{--holiday-glow:#e7a35c;--holiday-secondary:#c96f45}
+#kxHolidayParticles{z-index:8}
+#kxHolidayParticles i{filter:blur(var(--holiday-blur,0px));text-shadow:0 0 9px currentColor;animation-name:kxSeasonDrift}
+@keyframes kxSeasonDrift{0%{transform:translate3d(0,-15px,0) rotate(0);opacity:0}10%{opacity:var(--holiday-alpha,.6)}35%{transform:translate3d(calc(var(--holiday-drift)*-.4),35vh,0) rotate(75deg)}75%{transform:translate3d(var(--holiday-drift),75vh,0) rotate(220deg);opacity:var(--holiday-alpha,.6)}100%{transform:translate3d(calc(var(--holiday-drift)*.5),calc(100vh + 80px),0) rotate(320deg);opacity:0}}
+body[data-kx-holiday="winter"] #kxHolidayParticles i,body[data-kx-holiday="christmas"] #kxHolidayParticles i{color:#edfbff; text-shadow:0 0 7px #bde9ff,0 1px 2px #446c8b}
+body[data-kx-holiday="summer"] #kxHolidayParticles i,body[data-kx-holiday="newyear"] #kxHolidayParticles i{animation-name:kxSeasonSpark}
+@keyframes kxSeasonSpark{0%{transform:translate3d(0,90vh,0) scale(.35);opacity:0}25%{opacity:var(--holiday-alpha,.7);scale:1}50%{scale:.65;opacity:.2}75%{scale:1.15;opacity:var(--holiday-alpha,.7)}100%{transform:translate3d(var(--holiday-drift),5vh,0) scale(.4);opacity:0}}
+body[data-kx-holiday="christmas"].kx-holiday-backdrop #kxHolidayParticles::before{content:"";position:absolute;inset:0 0 auto;height:40px;background:radial-gradient(circle at 10px 9px,#fff7c2 0 2px,#e8b45c55 3px,transparent 11px) 0 0/72px 35px repeat-x,radial-gradient(circle at 36px 19px,#a6ffd1 0 2px,#57e49a55 3px,transparent 11px) 0 0/72px 35px repeat-x;animation:kxFestiveTwinkle 3s ease-in-out infinite alternate;pointer-events:none}
+@keyframes kxFestiveTwinkle{from{opacity:.45}to{opacity:1}}
+body.kx-holiday-paused #kxHolidayParticles::before{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){#kxHolidayParticles,#kxHolidayParticles::before{animation:none!important}}
