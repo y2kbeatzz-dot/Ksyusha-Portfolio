@@ -67,3 +67,16 @@ body.kx-video-wallpaper .kx-v2-effect:not(.kx-custom-text-mounted):is([data-kx-e
 .kx-custom-text-mounted{overflow:visible!important}
 @media(max-width:600px){.kx-v2-effect[data-kx-effect="elastic"]{transform:none!important}}
 @media(prefers-reduced-motion:reduce){.kx-v2-effect,.hero h1.kx-v2-effect>span{animation:none!important;transform:none!important}}
+
+/* Selected effects own the full text surface; original pixel mode remains available. */
+.hero h1.kx-v2-effect .pixel-letter{font-family:inherit!important;font-weight:850!important;letter-spacing:inherit!important}
+.hero h1.kx-v2-effect:not(.kx-custom-text-mounted):not(.kx-real-mesh-ready):not([data-kx-effect="foil"]):not([data-kx-effect="gradient"]):not([data-kx-effect="glass"]) .pixel-letter{color:inherit!important;-webkit-text-fill-color:currentColor!important}
+.hero h1.kx-v2-effect:is([data-kx-effect="foil"],[data-kx-effect="glass"],[data-kx-effect="gradient"])>span.pixel-letter{background-color:transparent!important;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important}
+.kx-v2-effect[data-kx-effect="tech"]{color:var(--kx-hue);animation:kxTechSignal var(--kx-speed) ease-in-out infinite}
+.hero h1.kx-v2-effect[data-kx-effect="tech"]>span{animation:kxTechSignal var(--kx-speed) ease-in-out infinite;animation-delay:calc(var(--kx-letter,0)*-90ms)}
+@keyframes kxTechSignal{0%,100%{text-shadow:0 0 calc(3px * var(--kx-power)) var(--kx-hue)}48%{text-shadow:0 0 calc(13px * var(--kx-power)) var(--kx-hue)}50%{text-shadow:1px 0 var(--kx-hue),-1px 0 var(--ink)}54%{text-shadow:0 0 calc(5px * var(--kx-power)) var(--kx-hue)}}
+.kx-v2-preview{padding:12px;box-sizing:border-box;line-height:1.2;overflow:visible!important}
+.kx-v2-preview.kx-v2-effect:is([data-kx-effect="foil"],[data-kx-effect="gradient"],[data-kx-effect="glass"]){border-color:var(--line);background-color:transparent}
+.kx-v2-effect[data-kx-effect="light"]{text-shadow:var(--kx-px,0px) var(--kx-py,0px) calc(14px * var(--kx-power)) color-mix(in srgb,var(--kx-hue) 75%,transparent)}
+.hero h1.kx-v2-effect:not(.kx-real-mesh-ready){max-width:100%}
+@media(prefers-reduced-motion:reduce){.kx-v2-effect,.kx-v2-effect>span{animation:none!important;transform:none!important}}
