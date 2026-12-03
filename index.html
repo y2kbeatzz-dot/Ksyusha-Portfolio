@@ -63,18 +63,276 @@ body.kx-video-wallpaper:not(.dark) :is(main,footer) :is(article,.card) :is(p,li,
   #reviews { padding-bottom:calc(118px + env(safe-area-inset-bottom)); }
 }
 @media(prefers-reduced-motion:reduce) { #kxShareDock *,#kxShareDock #kxShareToggle,#kxShareDock #kxSharePanel {animation:none!important;transition:none!important;} }
-</style><link rel="stylesheet" href="holiday-themes.css?v=20261128-1"><script src="holiday-themes.js?v=20261128-1" defer></script><style id="kx-socials-style">#kxSocials{margin:20px 0;max-width:100%;width:min(680px,100%);color:var(--ink);isolation:isolate}#kxSocials summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:14px;padding:13px 22px;border:1px solid var(--line);border-radius:999px;background:var(--paper);box-shadow:0 8px 25px #0002;font-weight:700}#kxSocials summary::-webkit-details-marker{display:none}#kxSocials summary::after{content:'+';font-size:24px;line-height:1;transition:transform .3s}#kxSocials[open] summary::after{transform:rotate(45deg)}#kxSocials .ks-panel{margin-top:12px;padding:clamp(16px,4vw,30px);border:1px solid #ffffff45;border-radius:26px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(24px);box-shadow:0 16px 45px #0003;overflow:hidden}#kxSocials .ks-title{font-size:clamp(34px,7vw,72px);letter-spacing:-.06em;line-height:1.15;margin:0 0 22px;font-weight:800;display:inline-block;filter:url(#ks-warp);transition:transform .2s;cursor:default}#kxSocials .ks-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px}#kxSocials .ks-link{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;min-height:58px;padding:14px 17px;box-sizing:border-box;border-radius:18px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--paper) 80%,var(--accent));overflow:hidden;transform:rotate(var(--rot));transition:transform .3s,box-shadow .3s,color .3s;animation:ks-enter .5s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i)*.12s)}#kxSocials .ks-link::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:conic-gradient(from var(--ks-angle),#ffffff25 0%,#ffffff25 69%,var(--brand) 90%,white 98%,#ffffff25 100%);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;pointer-events:none;animation:ks-orbit 4s linear infinite}#kxSocials .ks-link::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(circle 100px at var(--mx,50%) var(--my,0%),#ffffff80,transparent 85%);opacity:.35;transition:opacity .2s}#kxSocials .ks-link:hover,#kxSocials .ks-link:focus-visible{transform:rotate(0) translateY(-3px);box-shadow:0 0 22px color-mix(in srgb,var(--brand) 60%,transparent);outline:2px solid var(--brand);outline-offset:2px}#kxSocials .ks-link:hover::after{opacity:1}#kxSocials .ks-link:active{transform:scale(.96)}#kxSocials .ks-link img{width:25px;height:25px;object-fit:contain;flex:none}#kxSocials .ks-link span{flex:1;font-weight:700}#kxSocials .ks-link small{font-size:16px;color:inherit}#kxSocials .ks-panel>p{margin:0 0 12px;font-size:12px;letter-spacing:.13em}#kxSocials svg.ks-filter{position:absolute;width:0;height:0;pointer-events:none}@property --ks-angle{syntax:'<angle>';initial-value:0deg;inherits:false}@keyframes ks-orbit{to{--ks-angle:360deg}}@keyframes ks-enter{from{opacity:0;transform:translateY(16px) scale(.75)}to{opacity:1;transform:rotate(var(--rot))}}@media(max-width:480px){#kxSocials .ks-link{--rot:0deg!important}}@media(prefers-reduced-motion:reduce){#kxSocials *,#kxSocials *::before,#kxSocials *::after{animation:none!important;transition:none!important;filter:none!important;transform:none!important}}</style><style id="kx-socials-floating">
-#kxSocials{position:fixed!important;top:calc(82px + env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));left:auto;bottom:auto;margin:0!important;width:auto;max-width:calc(100vw - 32px);z-index:10006;display:block}
-#kxSocials summary{min-height:48px;box-sizing:border-box;backdrop-filter:blur(20px);margin-left:auto;width:max-content;position:relative;z-index:2;display:flex}
-#kxSocials[open]{width:min(1000px,calc(100vw - 32px))}
-#kxSocials .ks-panel{box-sizing:border-box;max-height:calc(100dvh - 155px - env(safe-area-inset-top));overflow:auto;overscroll-behavior:contain;padding:clamp(20px,4vw,48px);background:color-mix(in srgb,var(--paper) 94%,transparent);animation:ks-panel-in .25s ease both}
-#kxSocials .ks-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:20px 8px}
-#kxSocials .ks-link{flex:0 0 calc((100% - 24px)/3);min-width:0;min-height:125px;border-radius:999px;justify-content:center;font-size:clamp(16px,2.3vw,30px);gap:10px;animation:ks-bubble-in .5s cubic-bezier(.175,.885,.32,1.5) both;animation-delay:calc(var(--i)*.12s)}
-#kxSocials .ks-link span{flex:0 1 auto;white-space:normal}#kxSocials .ks-link small{flex:none}#kxSocials .ks-link:hover{background:var(--brand);color:white;transform:rotate(var(--rot)) scale(1.06)}#kxSocials .ks-link:hover img{filter:brightness(0) invert(1)}
-@keyframes ks-bubble-in{from{opacity:0;transform:rotate(var(--rot)) scale(0)}to{opacity:1;transform:rotate(var(--rot)) scale(1)}}@keyframes ks-panel-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:899px){#kxSocials{top:calc(70px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right))}#kxSocials[open]{width:min(480px,calc(100vw - 24px))}#kxSocials .ks-link{flex:0 0 100%;min-height:68px;--rot:0deg!important;font-size:20px}#kxSocials .ks-panel{max-height:calc(100dvh - 170px - env(safe-area-inset-top));padding:16px}#kxSocials .ks-links{padding:6px;gap:9px}}
-@media(prefers-reduced-motion:reduce){#kxSocials .ks-panel,#kxSocials .ks-link{animation:none!important;transform:none!important}}
-</style></head>
+</style><link rel="stylesheet" href="holiday-themes.css?v=20261128-1"><script src="holiday-themes.js?v=20261128-1" defer></script><style id="kx-real-bubble">#kxBubbleRoot .bubble-menu {
+  left: 0;
+  right: 0;
+  top: 2em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 2em;
+  pointer-events: none;
+  z-index: 99;
+}
+
+#kxBubbleRoot .bubble-menu.fixed {
+  position: fixed;
+}
+
+#kxBubbleRoot .bubble-menu.absolute {
+  position: absolute;
+}
+
+#kxBubbleRoot .bubble-menu .bubble {
+  --bubble-size: 48px;
+  width: var(--bubble-size);
+  height: var(--bubble-size);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+}
+
+#kxBubbleRoot .bubble-menu .logo-bubble,
+#kxBubbleRoot .bubble-menu .toggle-bubble {
+  will-change: transform;
+}
+
+#kxBubbleRoot .bubble-menu .logo-bubble {
+  width: auto;
+  min-height: var(--bubble-size);
+  height: var(--bubble-size);
+  padding: 0 16px;
+  border-radius: calc(var(--bubble-size) / 2);
+  gap: 8px;
+}
+
+#kxBubbleRoot .bubble-menu .toggle-bubble {
+  width: var(--bubble-size);
+  height: var(--bubble-size);
+}
+
+#kxBubbleRoot .bubble-menu .bubble-logo {
+  max-height: 60%;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+#kxBubbleRoot .bubble-menu .logo-content {
+  --logo-max-height: 60%;
+  --logo-max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 100%;
+}
+
+#kxBubbleRoot .bubble-menu .logo-content > .bubble-logo,
+#kxBubbleRoot .bubble-menu .logo-content > img,
+#kxBubbleRoot .bubble-menu .logo-content > svg {
+  max-height: var(--logo-max-height);
+  max-width: var(--logo-max-width);
+}
+
+#kxBubbleRoot .bubble-menu .menu-btn {
+  border: none;
+  background: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+#kxBubbleRoot .bubble-menu .menu-line {
+  width: 26px;
+  height: 2px;
+  background: #111;
+  border-radius: 2px;
+  display: block;
+  margin: 0 auto;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+  transform-origin: center;
+}
+
+#kxBubbleRoot .bubble-menu .menu-line + .menu-line {
+  margin-top: 6px;
+}
+
+#kxBubbleRoot .bubble-menu .menu-btn.open .menu-line:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+#kxBubbleRoot .bubble-menu .menu-btn.open .menu-line:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+@media (min-width: 768px) {
+  #kxBubbleRoot .bubble-menu .bubble {
+    --bubble-size: 56px;
+  }
+
+  #kxBubbleRoot .bubble-menu .logo-bubble {
+    padding: 0 16px;
+  }
+}
+
+#kxBubbleRoot .bubble-menu-items {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 98;
+}
+
+#kxBubbleRoot .bubble-menu-items.fixed {
+  position: fixed;
+}
+
+#kxBubbleRoot .bubble-menu-items.absolute {
+  position: absolute;
+}
+
+#kxBubbleRoot .bubble-menu-items .pill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  row-gap: 4px;
+  width: 100%;
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+  pointer-events: auto;
+  justify-content: stretch;
+}
+
+#kxBubbleRoot .bubble-menu-items .pill-list .pill-spacer {
+  width: 100%;
+  height: 0;
+  pointer-events: none;
+}
+
+#kxBubbleRoot .bubble-menu-items .pill-list .pill-col {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex: 0 0 calc(100% / 3);
+  box-sizing: border-box;
+}
+
+#kxBubbleRoot .bubble-menu-items .pill-list .pill-col:nth-child(4):nth-last-child(2) {
+  margin-left: calc(100% / 6);
+}
+
+#kxBubbleRoot .bubble-menu-items .pill-list .pill-col:nth-child(4):last-child {
+  margin-left: calc(100% / 3);
+}
+
+#kxBubbleRoot .bubble-menu-items .pill-link {
+  --pill-bg: #ffffff;
+  --pill-color: #111;
+  --pill-border: rgba(0, 0, 0, 0.12);
+  --item-rot: 0deg;
+  --pill-min-h: 160px;
+  --hover-bg: #f3f4f6;
+  --hover-color: #111;
+  width: 100%;
+  min-height: var(--pill-min-h);
+  padding: clamp(1.5rem, 3vw, 8rem) 0;
+  font-size: clamp(1.5rem, 4vw, 4rem);
+  font-weight: 400;
+  line-height: 0;
+  border-radius: 999px;
+  background: var(--pill-bg);
+  color: var(--pill-color);
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+  will-change: transform;
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: hidden;
+  height: 10px;
+}
+
+@media (min-width: 900px) {
+  #kxBubbleRoot .bubble-menu-items .pill-link {
+    transform: rotate(var(--item-rot));
+  }
+
+  #kxBubbleRoot .bubble-menu-items .pill-link:hover {
+    transform: rotate(var(--item-rot)) scale(1.06);
+    background: var(--hover-bg);
+    color: var(--hover-color);
+  }
+
+  #kxBubbleRoot .bubble-menu-items .pill-link:active {
+    transform: rotate(var(--item-rot)) scale(0.94);
+  }
+}
+
+#kxBubbleRoot .bubble-menu-items .pill-link .pill-label {
+  display: inline-block;
+  will-change: transform, opacity;
+  height: 1.2em;
+  line-height: 1.2;
+}
+
+@media (max-width: 899px) {
+  #kxBubbleRoot .bubble-menu-items {
+    padding-top: 0px;
+    align-items: flex-start;
+    padding-top: 120px;
+  }
+
+  #kxBubbleRoot .bubble-menu-items .pill-list {
+    row-gap: 16px;
+  }
+
+  #kxBubbleRoot .bubble-menu-items .pill-list .pill-col {
+    flex: 0 0 100%;
+    margin-left: 0 !important;
+    overflow: visible;
+  }
+
+  #kxBubbleRoot .bubble-menu-items .pill-link {
+    font-size: clamp(1.2rem, 3vw, 4rem);
+    padding: clamp(1rem, 2vw, 2rem) 0;
+    min-height: 80px;
+  }
+
+  #kxBubbleRoot .bubble-menu-items .pill-link:hover {
+    transform: scale(1.06);
+    background: var(--hover-bg);
+    color: var(--hover-color);
+  }
+
+  #kxBubbleRoot .bubble-menu-items .pill-link:active {
+    transform: scale(0.94);
+  }
+}
+
+#kxBubbleRoot .bubble-menu.fixed{top:calc(82px + env(safe-area-inset-top));left:auto;right:16px;padding:0;gap:8px;z-index:10008;width:auto}#kxBubbleRoot .bubble-menu-items.fixed{z-index:10007;background:none;backdrop-filter:none;inset:0;overflow:auto;padding:120px 12px 40px;box-sizing:border-box}#kxBubbleRoot .pill-list{max-width:1250px;gap:0;background:none}#kxBubbleRoot .pill-link{font-size:clamp(18px,3vw,42px);font-weight:700;isolation:isolate;border:1px solid var(--line);background:var(--pill-bg);color:var(--pill-color)}#kxBubbleRoot .pill-label{display:flex;align-items:center;gap:10px;white-space:nowrap}#kxBubbleRoot .pill-link:hover{background:var(--hover-bg);color:var(--hover-color)}#kxBubbleRoot .pill-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}#kxBubbleRoot .pill-link::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--sx,50%) var(--sy,0%),#fff6,transparent 45%);opacity:.4}#kxBubbleRoot .pill-link::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ks-angle),transparent 70%,#fff 98%,transparent);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:ks-orbit 4s linear infinite;pointer-events:none}@property --ks-angle{syntax:'<angle>';initial-value:0deg;inherits:false}@keyframes ks-orbit{to{--ks-angle:360deg}}@media(max-width:899px){#kxBubbleRoot .bubble-menu.fixed{top:calc(70px + env(safe-area-inset-top));right:12px}#kxBubbleRoot .bubble-menu-items.fixed{padding-top:140px;align-items:flex-start}#kxBubbleRoot .pill-link{min-height:65px}}@media(prefers-reduced-motion:reduce){#kxBubbleRoot *::before{animation:none!important}}</style></head>
 <body><script>try{const a=JSON.parse(localStorage.getItem('ksyusha-appearance-v2')||'{}');const m=['light','dark'].includes(a?.mode)?a.mode:localStorage.getItem('ksyusha-theme');document.body.classList.toggle('dark',m==='dark')}catch{}</script><a class="skip" href="#about">Skip to content</a><header><a class="brand" href="#home">К<span>.</span> <small>KSYUSHA / PORTFOLIO</small></a><span class="edition">INDEPENDENT CREATOR • 2026</span><button id="theme" type="button" aria-label="Toggle color theme" title="Toggle color theme">◐</button></header>
 <nav id="edge" aria-label="Main navigation"><button id="menu" aria-expanded="false" aria-controls="navlinks"><span>MENU</span><span class="bars"><i></i><i></i></span></button><div id="navlinks" inert><small>EXPLORE / 01—05</small><a href="#home" data-roll>Home</a><a href="#about" data-roll>About</a><a href="#work" data-roll>Projects</a><a href="?view=music-visuals" data-roll>Music Visuals</a><a href="#skills" data-roll>Skills</a><a href="#security" data-roll>Research</a><a href="#contact" data-roll>Contact</a></div></nav>
 <main><section id="home" class="hero"><div class="hero-meta"><span>DESIGN / DEVELOPMENT / SECURITY</span><span>01 — INTRODUCTION</span></div><div class="hero-main"><p class="eyebrow">HELLO, I'M</p><h1>KSYUSHA<span>.</span></h1><p class="cyrillic">Ксюша</p><p class="lead">I build digital experiences.<br>I explore how systems work.</p><p class="roles">Software developer · OSINT researcher · Bug bounty hunter · Digital creator</p><div class="actions"><a class="pill primary" href="#work">Explore my work ↘</a><a class="pill" href="https://github.com/y2kbeatzz-dot">GitHub ↗</a><button class="pill" id="kxDigitalCardLaunch" type="button">Digital Card ✧</button><button class="pill" id="kxTextEffectsLaunch" type="button">Text Effects ✧</button></div><div class="kx-hero-visitors"><span id="kxPublicViews" title="Counts one visit per browser with persistent local storage"><span class="kx-visit-orbit" aria-hidden="true">◉</span><span class="kx-visit-copy"><small>COMMUNITY / REACH</small><strong>Unique visitors</strong><img id="kxUniqueBadge" alt="Unique browser visitor count" hidden referrerpolicy="no-referrer"><span id="kxUniqueStatus" role="status">Loading visitor count…</span></span></span></div></div><svg class="stroke" viewBox="0 0 650 660" aria-hidden="true"><path id="trail" pathLength="1" d="M520 5 C340 0 310 220 455 190 C625 155 600 15 455 70 C300 130 365 280 560 255 C690 237 600 420 420 390 C220 360 65 285 115 470 C165 655 460 440 610 655" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/></svg><div id="kxHeroCharacter"><div class="kx-character" role="img" aria-label="Anime character wearing headphones"><img class="kx-character-fallback" src="assets/character-cutout.svg" alt="Anime character wearing headphones" width="400" height="400"></div></div><div class="hero-bottom"><span>SCROLL TO EXPLORE ↓</span><span>BUILT WITH CURIOSITY.</span></div></section>
@@ -172,4 +430,221 @@ if(new URLSearchParams(location.search).get('view')==='music-visuals'){
  panel.showModal();
 }
 </script>
-<details id="kxSocials"><summary>Socials ✦</summary><div class="ks-panel"><p>CONNECT / FIND ME ONLINE</p><svg class="ks-filter" aria-hidden="true"><filter id="ks-warp" x="-20%" y="-30%" width="140%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".018 .035" numOctaves="2" seed="4" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg><h2 class="ks-title">Socials.</h2><nav class="ks-links" aria-label="Social profiles"><a class="ks-link" href="https://www.instagram.com/ksyush4_999/" target="_blank" rel="noopener noreferrer" style="--brand:#E4405F;--rot:-8deg;--i:0"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="" width="25" height="25"><span>Instagram</span><small aria-hidden="true">↗</small></a><a class="ks-link" href="https://x.com/KsyushaWrlds" target="_blank" rel="noopener noreferrer" style="--brand:#888888;--rot:8deg;--i:1"><img src="https://cdn.simpleicons.org/x/888888" alt="" width="25" height="25"><span>X / Twitter</span><small aria-hidden="true">↗</small></a><a class="ks-link" href="https://open.spotify.com/user/31w3rchcetyfslmj6yomoeixgglu" target="_blank" rel="noopener noreferrer" style="--brand:#1DB954;--rot:-8deg;--i:2"><img src="https://cdn.simpleicons.org/spotify/1DB954" alt="" width="25" height="25"><span>Spotify</span><small aria-hidden="true">↗</small></a><a class="ks-link" href="https://music.apple.com/profile/B3LLA582" target="_blank" rel="noopener noreferrer" style="--brand:#FA243C;--rot:8deg;--i:3"><img src="https://cdn.simpleicons.org/applemusic/FA243C" alt="" width="25" height="25"><span>Apple Music</span><small aria-hidden="true">↗</small></a><a class="ks-link" href="https://guns.lol/life999" target="_blank" rel="noopener noreferrer" style="--brand:#24C98A;--rot:-8deg;--i:4"><b aria-hidden="true">✦</b><span>Guns.lol</span><small aria-hidden="true">↗</small></a></nav></div></details><script>(()=>{const m=document.getElementById('kxSocials');document.addEventListener('pointerdown',e=>{if(m.open&&!m.contains(e.target))m.open=false});m.addEventListener('click',e=>{if(e.target.closest('a'))m.open=false});})();</script><script>(()=>{const root=document.getElementById('kxSocials');if(!root)return;const title=root.querySelector('.ks-title'),noise=root.querySelector('feTurbulence'),warp=root.querySelector('feDisplacementMap'),reduced=matchMedia('(prefers-reduced-motion: reduce)');let frame=0;root.addEventListener('pointermove',e=>{if(reduced.matches)return;for(const a of root.querySelectorAll('.ks-link')){const b=a.getBoundingClientRect();a.style.setProperty('--mx',e.clientX-b.left+'px');a.style.setProperty('--my',e.clientY-b.top+'px')}if(!title.matches(':hover'))return;const b=title.getBoundingClientRect(),x=(e.clientX-b.left)/b.width;title.style.transform='skewX('+((x-.5)*12)+'deg)';noise.setAttribute('baseFrequency',String(.012+x*.018)+' .035');warp.setAttribute('scale','8')});title.addEventListener('pointerleave',()=>{title.style.transform='';warp.setAttribute('scale','0')});title.addEventListener('click',()=>{if(reduced.matches)return;cancelAnimationFrame(frame);const start=performance.now();function tick(now){const t=Math.min(1,(now-start)/650);warp.setAttribute('scale',String(Math.sin(t*Math.PI)*16));if(t<1)frame=requestAnimationFrame(tick)}frame=requestAnimationFrame(tick)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.open){root.open=false;root.querySelector('summary').focus()}})})();</script></body></html>
+<div id="kxBubbleRoot"></div><script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script><script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script><script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.26.10/babel.min.js"></script><script type="text/babel" data-presets="react">
+
+const {useState,useRef,useEffect}=React;
+
+
+
+
+const DEFAULT_ITEMS = [
+  {
+    label: 'home',
+    href: '#',
+    ariaLabel: 'Home',
+    rotation: -8,
+    hoverStyles: { bgColor: '#3b82f6', textColor: '#ffffff' }
+  },
+  {
+    label: 'about',
+    href: '#',
+    ariaLabel: 'About',
+    rotation: 8,
+    hoverStyles: { bgColor: '#10b981', textColor: '#ffffff' }
+  },
+  {
+    label: 'projects',
+    href: '#',
+    ariaLabel: 'Documentation',
+    rotation: 8,
+    hoverStyles: { bgColor: '#f59e0b', textColor: '#ffffff' }
+  },
+  {
+    label: 'blog',
+    href: '#',
+    ariaLabel: 'Blog',
+    rotation: 8,
+    hoverStyles: { bgColor: '#ef4444', textColor: '#ffffff' }
+  },
+  {
+    label: 'contact',
+    href: '#',
+    ariaLabel: 'Contact',
+    rotation: -8,
+    hoverStyles: { bgColor: '#8b5cf6', textColor: '#ffffff' }
+  }
+];
+
+function BubbleMenu({
+  logo,
+  onMenuClick,
+  className,
+  style,
+  menuAriaLabel = 'Toggle menu',
+  menuBg = '#fff',
+  menuContentColor = '#111',
+  useFixedPosition = false,
+  items,
+  animationEase = 'back.out(1.5)',
+  animationDuration = 0.5,
+  staggerDelay = 0.12
+}) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [showOverlay, setShowOverlay] = useState(false);
+
+  const overlayRef = useRef(null);
+  const bubblesRef = useRef([]);
+  const labelRefs = useRef([]);
+
+  const menuItems = items?.length ? items : DEFAULT_ITEMS;
+  const containerClassName = ['bubble-menu', useFixedPosition ? 'fixed' : 'absolute', className]
+    .filter(Boolean)
+    .join(' ');
+
+  const handleToggle = () => {
+    const nextState = !isMenuOpen;
+    if (nextState) setShowOverlay(true);
+    setIsMenuOpen(nextState);
+    onMenuClick?.(nextState);
+  };
+
+  useEffect(() => {
+    const overlay = overlayRef.current;
+    const bubbles = bubblesRef.current.filter(Boolean);
+    const labels = labelRefs.current.filter(Boolean);
+
+    if (!overlay || !bubbles.length) return;
+
+    if (isMenuOpen) {
+      gsap.set(overlay, { display: 'flex' });
+      gsap.killTweensOf([...bubbles, ...labels]);
+      gsap.set(bubbles, { scale: 0, transformOrigin: '50% 50%' }); bubbles.forEach((b,i)=>gsap.set(b,{rotation:innerWidth>=900?menuItems[i].rotation:0}));
+      gsap.set(labels, { y: 24, autoAlpha: 0 });
+
+      bubbles.forEach((bubble, i) => {
+        const delay = Math.max(0,i * staggerDelay + gsap.utils.random(-0.05, 0.05));
+        const tl = gsap.timeline({ delay });
+
+        tl.to(bubble, {
+          scale: 1,
+          duration: animationDuration,
+          ease: animationEase
+        });
+        if (labels[i]) {
+          tl.to(
+            labels[i],
+            {
+              y: 0,
+              autoAlpha: 1,
+              duration: animationDuration,
+              ease: 'power3.out'
+            },
+            `-=${animationDuration * 0.9}`
+          );
+        }
+      });
+    } else if (showOverlay) {
+      gsap.killTweensOf([...bubbles, ...labels]);
+      gsap.to(labels, {
+        y: 24,
+        autoAlpha: 0,
+        duration: 0.2,
+        ease: 'power3.in'
+      });
+      gsap.to(bubbles, {
+        scale: 0,
+        duration: 0.2,
+        ease: 'power3.in',
+        onComplete: () => {
+          gsap.set(overlay, { display: 'none' });
+          setShowOverlay(false);
+        }
+      });
+    }
+  }, [isMenuOpen, showOverlay, animationEase, animationDuration, staggerDelay]);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (isMenuOpen) {
+        const bubbles = bubblesRef.current.filter(Boolean);
+        const isDesktop = window.innerWidth >= 900;
+
+        bubbles.forEach((bubble, i) => {
+          const item = menuItems[i];
+          if (bubble && item) {
+            const rotation = isDesktop ? (item.rotation ?? 0) : 0;
+            gsap.set(bubble, { rotation });
+          }
+        });
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, [isMenuOpen, menuItems]);
+
+  return (
+    <>
+      <nav className={containerClassName} style={style} aria-label="Social navigation">
+        <div className="bubble logo-bubble" aria-label="Logo" style={{ background: menuBg }}>
+          <span className="logo-content">
+            {typeof logo === 'string' ? <img src={logo} alt="Logo" className="bubble-logo" /> : logo}
+          </span>
+        </div>
+
+        <button
+          type="button"
+          className={`bubble toggle-bubble menu-btn ${isMenuOpen ? 'open' : ''}`}
+          onClick={handleToggle}
+          aria-label={menuAriaLabel}
+          aria-pressed={isMenuOpen}
+          style={{ background: menuBg }}
+        >
+          <span className="menu-line" style={{ background: menuContentColor }} />
+          <span className="menu-line short" style={{ background: menuContentColor }} />
+        </button>
+      </nav>
+      {showOverlay && (
+        <div
+          ref={overlayRef}
+          className={`bubble-menu-items ${useFixedPosition ? 'fixed' : 'absolute'}`}
+          aria-hidden={!isMenuOpen}
+        >
+          <ul className="pill-list" role="menu" aria-label="Menu links">
+            {menuItems.map((item, idx) => (
+              <li key={idx} role="none" className="pill-col">
+                <a
+                  role="menuitem"
+                  href={item.href} target="_blank" rel="noopener noreferrer"
+                  aria-label={item.ariaLabel || item.label}
+                  className="pill-link"
+                  style={{
+                    '--item-rot': `${item.rotation ?? 0}deg`,
+                    '--pill-bg': menuBg,
+                    '--pill-color': menuContentColor,
+                    '--hover-bg': item.hoverStyles?.bgColor || '#f3f4f6',
+                    '--hover-color': item.hoverStyles?.textColor || menuContentColor
+                  }}
+                  ref={el => {
+                    if (el) bubblesRef.current[idx] = el;
+                  }}
+                >
+                  <span
+                    className="pill-label"
+                    ref={el => {
+                      if (el) labelRefs.current[idx] = el;
+                    }}
+                  >
+                    {item.icon && <img alt="" src={"https://cdn.simpleicons.org/"+item.icon} width="24" height="24" />} {item.label}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
+  );
+}
+
+const items=[{"label":"Instagram","href":"https://www.instagram.com/ksyush4_999/","icon":"instagram","rotation":-8,"ariaLabel":"Instagram","hoverStyles":{"bgColor":"#E4405F","textColor":"#ffffff"}},{"label":"X / Twitter","href":"https://x.com/KsyushaWrlds","icon":"x","rotation":8,"ariaLabel":"X / Twitter","hoverStyles":{"bgColor":"#333333","textColor":"#ffffff"}},{"label":"Spotify","href":"https://open.spotify.com/user/31w3rchcetyfslmj6yomoeixgglu","icon":"spotify","rotation":8,"ariaLabel":"Spotify","hoverStyles":{"bgColor":"#1DB954","textColor":"#ffffff"}},{"label":"Apple Music","href":"https://music.apple.com/profile/B3LLA582","icon":"applemusic","rotation":8,"ariaLabel":"Apple Music","hoverStyles":{"bgColor":"#FA243C","textColor":"#ffffff"}},{"label":"Guns.lol","href":"https://guns.lol/life999","icon":"","rotation":-8,"ariaLabel":"Guns.lol","hoverStyles":{"bgColor":"#198754","textColor":"#ffffff"}}]; ReactDOM.createRoot(document.getElementById('kxBubbleRoot')).render(<BubbleMenu logo={<span style={{fontWeight:700}}>Socials ✦</span>} items={items} menuAriaLabel="Toggle social links" menuBg="var(--paper)" menuContentColor="var(--ink)" useFixedPosition={true} animationEase="back.out(1.5)" animationDuration={matchMedia('(prefers-reduced-motion: reduce)').matches?0:0.5} staggerDelay={matchMedia('(prefers-reduced-motion: reduce)').matches?0:0.12}/>);</script><script>document.addEventListener('pointermove',e=>{const a=e.target.closest('#kxBubbleRoot .pill-link');if(a){const b=a.getBoundingClientRect();a.style.setProperty('--sx',(e.clientX-b.left)+'px');a.style.setProperty('--sy',(e.clientY-b.top)+'px')}});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('#kxBubbleRoot .menu-btn.open')?.click()});</script></body></html>
