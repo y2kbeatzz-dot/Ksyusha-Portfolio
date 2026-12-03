@@ -322,7 +322,7 @@ const WarpText = ({
     intro
   });
   const contextRef = useRef(null);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState(false); const [ready,setReady]=useState(false);
 
   useEffect(() => {
     propsRef.current = {
@@ -485,7 +485,7 @@ const WarpText = ({
       }
       if (disposed || contextLost || version !== rasterVersion) return;
 
-      const rect = container.getBoundingClientRect();
+      const rect = {width:container.clientWidth,height:container.clientHeight};
       if (rect.width <= 0 || rect.height <= 0) return;
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -501,12 +501,15 @@ const WarpText = ({
       texture.needsUpdate = true;
       program.uniforms.uBackdrop.value = getLuminance(raster.ink) < 0.5 ? 1 : 0;
       textReady = true;
+      program.uniforms.uReveal.value=1;
       renderOnce();
+      // Confirm the framebuffer actually contains visible text before replacing the DOM label.
+      try {const pixels=new Uint8Array(gl.drawingBufferWidth*gl.drawingBufferHeight*4);gl.readPixels(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight,gl.RGBA,gl.UNSIGNED_BYTE,pixels);let count=0;for(let i=3;i<pixels.length;i+=4)if(pixels[i]>100)count++;setReady(count>Math.max(20,gl.drawingBufferWidth*gl.drawingBufferHeight*.008));}catch{setReady(false);}
     };
 
     const resize = () => {
       if (disposed || contextLost) return;
-      const rect = container.getBoundingClientRect();
+      const rect = {width:container.clientWidth,height:container.clientHeight};
       if (rect.width <= 0 || rect.height <= 0) return;
 
       renderer.dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -663,7 +666,7 @@ const WarpText = ({
     };
   }, []);
 
-  return React.createElement('div',{ref:containerRef,className:('warp-text '+className).trim(),style,role:'img','aria-label':text},failed ? React.createElement('span',{className:'warp-text__fallback','aria-hidden':true,style:{color,fontFamily,fontWeight,fontSize:getFontValue(fontSize),letterSpacing,lineHeight}},text):null);
+  return React.createElement('div',{ref:containerRef,className:('warp-text '+className+(!ready||failed?' kx-warp-pending':'')).trim(),style,role:'img','aria-label':text},(failed||!ready) ? React.createElement('span',{className:'warp-text__fallback','aria-hidden':true,style:{color,fontFamily,fontWeight,fontSize:getFontValue(fontSize),letterSpacing,lineHeight}},text):null);
 };
 const React=window.React;
 window.KxWarpText=WarpText; window.dispatchEvent(new Event('kx-warp-ready'));
