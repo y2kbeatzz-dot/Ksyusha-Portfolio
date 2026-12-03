@@ -18,12 +18,12 @@ for(const target of ["name","headings"]){const select=controls[target],label=sel
 for(const [mode,title] of Object.entries(modes)){const button=document.createElement("button");button.type="button";button.dataset.mode=mode;button.textContent=title;button.setAttribute("aria-pressed","false");button.addEventListener("click",()=>{select.value=mode;select.dispatchEvent(new Event("input",{bubbles:true}))});grid.append(button);effectButtons[target].push(button)}label.after(group);label.hidden=true;label.style.display="none"}
 const names=[...document.querySelectorAll(".hero h1,.hero .cyrillic"),wrap.querySelector(".kx-v2-preview")],headings=[...document.querySelectorAll(".section-head h2")],all=[...names,...headings];const reduce=matchMedia("(prefers-reduced-motion: reduce)");
 const individual=document.createElement("fieldset");individual.innerHTML='<legend>Customize individual headers</legend><label>Header <select id="kxHeaderTarget"></select></label><label>Style <select id="kxHeaderStyle"></select></label><label>Speed <input type="range" min="2" max="15" id="kxHeaderSpeed"></label><label>Intensity <input type="range" min="0" max="2" step=".1" id="kxHeaderPower"></label><label>Color <input type="color" id="kxHeaderColor"></label><button type="button" id="kxHeaderClear">Use group defaults</button>';wrap.append(individual);
-const targets=all.filter(e=>!e.classList.contains("kx-v2-preview"));const target=individual.querySelector("#kxHeaderTarget"),style=individual.querySelector("#kxHeaderStyle"),speed=individual.querySelector("#kxHeaderSpeed"),power=individual.querySelector("#kxHeaderPower"),color=individual.querySelector("#kxHeaderColor");targets.forEach((e,i)=>target.add(new Option(e.textContent.trim().replace(/\s+/g," "),String(i))));for(const [v,l] of Object.entries(modes))style.add(new Option(l,v));const base=e=>({mode:names.includes(e)?prefs.name:prefs.headings,speed:prefs.speed,intensity:prefs.intensity,color:prefs.color});const config=e=>({...base(e),...prefs.individual?.[targets.indexOf(e)]});function refreshIndividual(){const c=config(targets[+target.value]);style.value=c.mode;speed.value=c.speed;power.value=c.intensity;color.value=c.color;}target.onchange=refreshIndividual;for(const input of [style,speed,power,color])input.oninput=()=>{prefs.individual={...prefs.individual,[target.value]:{mode:style.value,speed:+speed.value,intensity:+power.value,color:color.value}};save()};individual.querySelector("#kxHeaderClear").onclick=()=>{delete prefs.individual?.[target.value];refreshIndividual();save()};refreshIndividual();
+const targets=all.filter(e=>!e.classList.contains("kx-v2-preview"));const target=individual.querySelector("#kxHeaderTarget"),style=individual.querySelector("#kxHeaderStyle"),speed=individual.querySelector("#kxHeaderSpeed"),power=individual.querySelector("#kxHeaderPower"),color=individual.querySelector("#kxHeaderColor");targets.forEach((e,i)=>target.add(new Option(e.textContent.trim().replace(/\s+/g," "),String(i))));for(const [v,l] of Object.entries(modes))style.add(new Option(l,v));const base=e=>({mode:names.includes(e)?prefs.name:prefs.headings,speed:prefs.speed,intensity:prefs.intensity,color:prefs.color});const config=e=>{const c={...base(e),...prefs.individual?.[targets.indexOf(e)]};return {mode:Object.hasOwn(modes,c.mode)?c.mode:"original",speed:Math.min(15,Math.max(2,Number(c.speed)||5)),intensity:Math.min(2,Math.max(0,Number(c.intensity)||0)),color:/^#[0-9a-f]{6}$/i.test(c.color)?c.color:defaults.color}};function refreshIndividual(){const c=config(targets[+target.value]);style.value=c.mode;speed.value=c.speed;power.value=c.intensity;color.value=c.color;}target.onchange=refreshIndividual;for(const input of [style,speed,power,color])input.oninput=()=>{prefs.individual={...prefs.individual,[target.value]:{mode:style.value,speed:+speed.value,intensity:+power.value,color:color.value}};save()};individual.querySelector("#kxHeaderClear").onclick=()=>{delete prefs.individual?.[target.value];refreshIndividual();save()};refreshIndividual();
 
 /* Local canvas effects, integrated with the main picker. No Pro license required. */
 const rendered=new Map();
 const originalLabels=new Map(all.map(el=>[el,[...el.childNodes].map(n=>n.nodeName==="BR"?"\n":n.textContent).join("").trim()]));
-const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+";
+const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzАБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЭЮЯ!@#$%^&*()_+";
 function removeRendered(el){const item=rendered.get(el);if(item){item.dispose();rendered.delete(el)}}
 function mountRendered(el,mode){
   const canvas=document.createElement("canvas");canvas.className="kx-custom-text-canvas";canvas.setAttribute("aria-hidden","true");
@@ -38,11 +38,11 @@ function mountRendered(el,mode){
     for(const line of textLines){ctx.font=line.font;ctx.fillText(line.text,line.x,line.y,line.max)}
   }
   function resize(){
-    const b=el.getBoundingClientRect();if(b.width<2||b.height<2)return;
+    const b={width:el.clientWidth,height:el.clientHeight};if(b.width<2||b.height<2){ready=false;el.classList.remove("kx-custom-text-mounted");return;}
     const style=getComputedStyle(el),size=parseFloat(style.fontSize)||28;
     w=Math.round(b.width);h=Math.round(b.height);dpr=Math.min(devicePixelRatio||1,2);
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-    const raw=label.split("\n"),font=(style.fontWeight||700)+" "+size+"px "+style.fontFamily;
+    const font=(style.fontWeight||700)+" "+size+"px "+style.fontFamily;const raw=[];ctx.font=font;if("letterSpacing" in ctx)ctx.letterSpacing=style.letterSpacing==="normal"?"0px":style.letterSpacing;for(const paragraph of label.split("\n")){let line="";for(const word of paragraph.split(/\s+/)){const next=line?line+" "+word:word;if(line&&ctx.measureText(next).width>w){raw.push(line);line=word}else line=next}raw.push(line)}
     ctx.font=font;if("letterSpacing" in ctx)ctx.letterSpacing=style.letterSpacing==="normal"?"0px":style.letterSpacing;const lh=Math.min(parseFloat(style.lineHeight)||size*1.1,h/raw.length);
     lines=raw.map((text,i)=>{const width=Math.min(w,ctx.measureText(text).width);return {text,font,x:style.textAlign==="center"||el.classList.contains("kx-v2-preview")?(w-width)/2:style.textAlign==="right"?w-width:0,y:(h-lh*raw.length)/2+lh*(i+.5),max:w}});
     if(mode==="particle"){
@@ -52,7 +52,7 @@ function mountRendered(el,mode){
       for(let y=1;y<h;y+=step)for(let x=1;x<w;x+=step){const i=(Math.floor(y*dpr)*canvas.width+Math.floor(x*dpr))*4;if(data[i+3]>100)points.push({x:x+(Math.random()-.5)*190,y:y+(Math.random()-.5)*190,tx:x,ty:y})}
       if(!points.length){ready=false;el.classList.remove("kx-custom-text-mounted");ctx.clearRect(0,0,w,h);return;}
     }
-    ready=true;el.classList.add("kx-custom-text-mounted");start=performance.now();wake();
+    ready=true;start=performance.now();paintText(lines,color());el.classList.add("kx-custom-text-mounted");wake();
   }
   function wake(){if(!raf&&ready&&visible&&!document.hidden)raf=requestAnimationFrame(frame)}
   function frame(now){
@@ -89,7 +89,7 @@ function syncRendered(el,mode){
 }
 reduce.addEventListener?.("change",()=>apply());
 
-function apply(){refreshIndividual();for(const target of ["name","headings"])for(const button of effectButtons[target])button.setAttribute("aria-pressed",String(button.dataset.mode===prefs[target]));for(const el of all){const c=config(el);const mode=prefs.enabled?c.mode:"original";el.classList.toggle("kx-v2-effect",mode!=="original");el.dataset.kxEffect=mode;el.style.setProperty("--kx-power",c.intensity);el.style.setProperty("--kx-speed",c.speed+"s");el.style.setProperty("--kx-hue",c.color);syncRendered(el,mode)}}
+function apply(){refreshIndividual();for(const target of ["name","headings"])for(const button of effectButtons[target])button.setAttribute("aria-pressed",String(button.dataset.mode===prefs[target]));for(const el of all){const c=config(el);const mode=prefs.enabled&&Object.hasOwn(modes,c.mode)?c.mode:"original";el.classList.toggle("kx-v2-effect",mode!=="original");el.dataset.kxEffect=mode;el.style.setProperty("--kx-power",c.intensity);el.style.setProperty("--kx-speed",c.speed+"s");el.style.setProperty("--kx-hue",c.color);if(el.matches(".hero h1"))[...el.querySelectorAll(".pixel-letter")].forEach((letter,i)=>letter.style.setProperty("--kx-letter",i));syncRendered(el,mode)}}
 function sync(){for(const [k,e] of Object.entries(controls)){if(e.type==="checkbox")e.checked=Boolean(prefs[k]);else e.value=prefs[k]}apply()}
 function save(){try{localStorage.setItem(key,JSON.stringify(prefs))}catch{}apply();wrap.querySelector("#kxV2Status").textContent=prefs.enabled?"Name: "+modes[prefs.name]+" · Headings: "+modes[prefs.headings]:"Text effects disabled."}
 for(const [k,e] of Object.entries(controls)){e.addEventListener("input",()=>{prefs[k]=e.type==="checkbox"?e.checked:e.type==="range"?Number(e.value):e.value;save()})}
