@@ -22,7 +22,7 @@ const targets=all.filter(e=>!e.classList.contains("kx-v2-preview"));const target
 
 /* Local canvas effects, integrated with the main picker. No Pro license required. */
 const rendered=new Map();
-const originalLabels=new Map(all.map(el=>[el,el.getAttribute("aria-label")||[...el.childNodes].map(n=>n.nodeName==="BR"?"\n":n.textContent).join("").trim()]));
+const originalLabels=new Map(all.map(el=>[el,[...el.childNodes].map(n=>n.nodeName==="BR"?"\n":n.textContent).join("").trim()]));
 const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+";
 function removeRendered(el){const item=rendered.get(el);if(item){item.dispose();rendered.delete(el)}}
 function mountRendered(el,mode){
@@ -43,7 +43,7 @@ function mountRendered(el,mode){
     w=Math.round(b.width);h=Math.round(b.height);dpr=Math.min(devicePixelRatio||1,2);
     canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
     const raw=label.split("\n"),font=(style.fontWeight||700)+" "+size+"px "+style.fontFamily;
-    ctx.font=font;const lh=Math.min(parseFloat(style.lineHeight)||size*1.1,h/raw.length);
+    ctx.font=font;if("letterSpacing" in ctx)ctx.letterSpacing=style.letterSpacing==="normal"?"0px":style.letterSpacing;const lh=Math.min(parseFloat(style.lineHeight)||size*1.1,h/raw.length);
     lines=raw.map((text,i)=>{const width=Math.min(w,ctx.measureText(text).width);return {text,font,x:style.textAlign==="center"||el.classList.contains("kx-v2-preview")?(w-width)/2:style.textAlign==="right"?w-width:0,y:(h-lh*raw.length)/2+lh*(i+.5),max:w}});
     if(mode==="particle"){
       ctx.clearRect(0,0,w,h);paintText(lines,"#fff");
@@ -89,14 +89,14 @@ function syncRendered(el,mode){
 }
 reduce.addEventListener?.("change",()=>apply());
 
-function apply(){refreshIndividual();for(const target of ["name","headings"])for(const button of effectButtons[target])button.setAttribute("aria-pressed",String(button.dataset.mode===prefs[target]));for(const el of all){const c=config(el);const mode=prefs.enabled?c.mode:"original";el.classList.toggle("kx-v2-effect",mode!=="original"&&mode!=="tech"&&mode!=="glitch");el.dataset.kxEffect=mode;el.style.setProperty("--kx-power",c.intensity);el.style.setProperty("--kx-speed",c.speed+"s");el.style.setProperty("--kx-hue",c.color);syncRendered(el,mode)}}
+function apply(){refreshIndividual();for(const target of ["name","headings"])for(const button of effectButtons[target])button.setAttribute("aria-pressed",String(button.dataset.mode===prefs[target]));for(const el of all){const c=config(el);const mode=prefs.enabled?c.mode:"original";el.classList.toggle("kx-v2-effect",mode!=="original");el.dataset.kxEffect=mode;el.style.setProperty("--kx-power",c.intensity);el.style.setProperty("--kx-speed",c.speed+"s");el.style.setProperty("--kx-hue",c.color);syncRendered(el,mode)}}
 function sync(){for(const [k,e] of Object.entries(controls)){if(e.type==="checkbox")e.checked=Boolean(prefs[k]);else e.value=prefs[k]}apply()}
 function save(){try{localStorage.setItem(key,JSON.stringify(prefs))}catch{}apply();wrap.querySelector("#kxV2Status").textContent=prefs.enabled?"Name: "+modes[prefs.name]+" · Headings: "+modes[prefs.headings]:"Text effects disabled."}
 for(const [k,e] of Object.entries(controls)){e.addEventListener("input",()=>{prefs[k]=e.type==="checkbox"?e.checked:e.type==="range"?Number(e.value):e.value;save()})}
-for(const el of all){let pending=0;el.addEventListener("pointermove",e=>{if(reduce.matches||!prefs.enabled||el.dataset.kxEffect==="original")return;const x=e.clientX,y=e.clientY;if(pending)cancelAnimationFrame(pending);pending=requestAnimationFrame(()=>{pending=0;const b=el.getBoundingClientRect(),dx=Math.max(-1,Math.min(1,(x-b.left-b.width/2)/Math.max(1,b.width/2))),dy=Math.max(-1,Math.min(1,(y-b.top-b.height/2)/Math.max(1,b.height/2)));el.style.setProperty("--kx-x",(dx*50+50)+"%");el.style.setProperty("--kx-y",(dy*50+50)+"%");el.style.setProperty("--kx-dx",(dx*8*prefs.intensity)+"deg");el.style.setProperty("--kx-dy",(-dy*8*prefs.intensity)+"deg");el.style.setProperty("--kx-px",(dx*20*prefs.intensity)+"px");el.style.setProperty("--kx-py",(dy*20*prefs.intensity)+"px");el.style.setProperty("--kx-scale",1+.04*prefs.intensity)})},{passive:true});const clear=()=>{if(pending)cancelAnimationFrame(pending);pending=0;for(const k of ["--kx-x","--kx-y","--kx-dx","--kx-dy","--kx-px","--kx-py","--kx-scale"])el.style.removeProperty(k)};el.addEventListener("pointerleave",clear);el.addEventListener("pointerup",clear);el.addEventListener("pointercancel",clear)}
+for(const el of all){let pending=0;el.addEventListener("pointermove",e=>{if(reduce.matches||!prefs.enabled||el.dataset.kxEffect==="original")return;const x=e.clientX,y=e.clientY;if(pending)cancelAnimationFrame(pending);pending=requestAnimationFrame(()=>{pending=0;const b=el.getBoundingClientRect(),dx=Math.max(-1,Math.min(1,(x-b.left-b.width/2)/Math.max(1,b.width/2))),dy=Math.max(-1,Math.min(1,(y-b.top-b.height/2)/Math.max(1,b.height/2)));el.style.setProperty("--kx-x",(dx*50+50)+"%");el.style.setProperty("--kx-y",(dy*50+50)+"%");el.style.setProperty("--kx-dx",(dx*5*config(el).intensity)+"deg");el.style.setProperty("--kx-dy",(-dy*5*config(el).intensity)+"deg");el.style.setProperty("--kx-px",(dx*12*config(el).intensity)+"px");el.style.setProperty("--kx-py",(dy*12*config(el).intensity)+"px");el.style.setProperty("--kx-scale",1+.025*config(el).intensity)})},{passive:true});const clear=()=>{if(pending)cancelAnimationFrame(pending);pending=0;for(const k of ["--kx-x","--kx-y","--kx-dx","--kx-dy","--kx-px","--kx-py","--kx-scale"])el.style.removeProperty(k)};el.addEventListener("pointerleave",clear);el.addEventListener("pointerup",clear);el.addEventListener("pointercancel",clear)}
 const reset=wrap.querySelector("#kxV2Reset"),status=wrap.querySelector("#kxV2Status");let frame=0,start=0;
 function stop(){cancelAnimationFrame(frame);frame=0;reset.style.setProperty("--kx-hold",0)}
-function restore(){stop();prefs={...defaults,individual:{}};sync();save();status.textContent="Text effects reset to original."}
+function restore(){stop();prefs={...defaults,name:"original",individual:{}};sync();save();status.textContent="Text effects reset to original."}
 function hold(t){const p=Math.min(1,(t-start)/2000);reset.style.setProperty("--kx-hold",p);if(p===1)restore();else frame=requestAnimationFrame(hold)}
 function begin(){if(frame)return;start=performance.now();frame=requestAnimationFrame(hold)}
 reset.addEventListener("pointerdown",e=>{if(e.button!==0)return;reset.setPointerCapture(e.pointerId);begin()});
