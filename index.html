@@ -332,7 +332,21 @@ body.kx-video-wallpaper:not(.dark) :is(main,footer) :is(article,.card) :is(p,li,
   }
 }
 
-#kxBubbleRoot .bubble-menu.fixed{top:calc(82px + env(safe-area-inset-top));left:auto;right:16px;padding:0;gap:8px;z-index:10008;width:auto}#kxBubbleRoot .bubble-menu-items.fixed{z-index:10007;background:none;backdrop-filter:none;inset:0;overflow:auto;padding:120px 12px 40px;box-sizing:border-box}#kxBubbleRoot .pill-list{max-width:1250px;gap:0;background:none}#kxBubbleRoot .pill-link{font-size:clamp(18px,3vw,42px);font-weight:700;isolation:isolate;border:1px solid var(--line);background:var(--pill-bg);color:var(--pill-color)}#kxBubbleRoot .pill-label{display:flex;align-items:center;gap:10px;white-space:nowrap}#kxBubbleRoot .pill-link:hover{background:var(--hover-bg);color:var(--hover-color)}#kxBubbleRoot .pill-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}#kxBubbleRoot .pill-link::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--sx,50%) var(--sy,0%),#fff6,transparent 45%);opacity:.4}#kxBubbleRoot .pill-link::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ks-angle),transparent 70%,#fff 98%,transparent);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:ks-orbit 4s linear infinite;pointer-events:none}@property --ks-angle{syntax:'<angle>';initial-value:0deg;inherits:false}@keyframes ks-orbit{to{--ks-angle:360deg}}@media(max-width:899px){#kxBubbleRoot .bubble-menu.fixed{top:calc(70px + env(safe-area-inset-top));right:12px}#kxBubbleRoot .bubble-menu-items.fixed{padding-top:140px;align-items:flex-start}#kxBubbleRoot .pill-link{min-height:65px}}@media(prefers-reduced-motion:reduce){#kxBubbleRoot *::before{animation:none!important}}</style></head>
+#kxBubbleRoot .bubble-menu.fixed{top:calc(82px + env(safe-area-inset-top));left:auto;right:16px;padding:0;gap:8px;z-index:10008;width:auto}#kxBubbleRoot .bubble-menu-items.fixed{z-index:10007;background:none;backdrop-filter:none;inset:0;overflow:auto;padding:120px 12px 40px;box-sizing:border-box}#kxBubbleRoot .pill-list{max-width:1250px;gap:0;background:none}#kxBubbleRoot .pill-link{font-size:clamp(18px,3vw,42px);font-weight:700;isolation:isolate;border:1px solid var(--line);background:var(--pill-bg);color:var(--pill-color)}#kxBubbleRoot .pill-label{display:flex;align-items:center;gap:10px;white-space:nowrap}#kxBubbleRoot .pill-link:hover{background:var(--hover-bg);color:var(--hover-color)}#kxBubbleRoot .pill-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}#kxBubbleRoot .pill-link::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--sx,50%) var(--sy,0%),#fff6,transparent 45%);opacity:.4}#kxBubbleRoot .pill-link::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--ks-angle),transparent 70%,#fff 98%,transparent);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;animation:ks-orbit 4s linear infinite;pointer-events:none}@property --ks-angle{syntax:'<angle>';initial-value:0deg;inherits:false}@keyframes ks-orbit{to{--ks-angle:360deg}}@media(max-width:899px){#kxBubbleRoot .bubble-menu.fixed{top:calc(70px + env(safe-area-inset-top));right:12px}#kxBubbleRoot .bubble-menu-items.fixed{padding-top:140px;align-items:flex-start}#kxBubbleRoot .pill-link{min-height:65px}}@media(prefers-reduced-motion:reduce){#kxBubbleRoot *::before{animation:none!important}}</style><style id="kx-social-polish">
+#kxBubbleRoot .bubble-menu.fixed{right:max(18px,env(safe-area-inset-right));top:calc(88px + env(safe-area-inset-top))}
+#kxBubbleRoot .bubble-menu .menu-btn{width:auto;min-height:48px;height:48px;padding:0 15px 0 20px;display:flex;flex-direction:row;gap:15px;border-radius:999px;border:1px solid #ffffff70;background:linear-gradient(145deg,#ffffff25,#ffffff06),color-mix(in srgb,var(--paper) 80%,transparent)!important;backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 1px #fff7,0 8px 24px #0004;color:var(--ink);font:inherit;transition:box-shadow .25s,scale .25s}
+#kxBubbleRoot .bubble-menu .menu-btn:hover{box-shadow:inset 0 1px 2px #fff9,0 0 22px #50dc9866;scale:1.04}
+#kxBubbleRoot .kx-social-caption{font-size:14px;white-space:nowrap}#kxBubbleRoot .kx-social-glyph{display:flex;flex-direction:column;justify-content:center;width:22px;height:24px}#kxBubbleRoot .kx-social-glyph .menu-line{width:19px}
+#kxBubbleRoot .bubble-menu-items.fixed{padding:110px 20px 48px;overflow:auto;background:transparent}
+#kxBubbleRoot .bubble-menu-items .pill-list{max-width:880px;gap:24px 18px;justify-content:center;pointer-events:none;padding:16px;box-sizing:border-box}
+#kxBubbleRoot .bubble-menu-items .pill-list .pill-col{flex:0 0 calc((100% - 36px)/3);margin-left:0!important;pointer-events:none}
+#kxBubbleRoot .bubble-menu-items .pill-link{height:auto;min-height:106px;padding:20px 15px;font-size:clamp(17px,2vw,25px);font-weight:650;letter-spacing:-.035em;pointer-events:auto;color:#f4fff8;background:linear-gradient(135deg,#ffffff24,#ffffff03 55%),#173d32c9;border:1px solid #ddffeb70;backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 2px #ffffff60,inset 0 -8px 24px #0002,0 12px 30px #0005;transition:background .25s,box-shadow .25s}
+#kxBubbleRoot .bubble-menu-items .pill-link:hover{background:linear-gradient(135deg,#ffffff35,transparent),color-mix(in srgb,var(--hover-bg) 75%,#18372a);box-shadow:inset 0 1px 2px #fff9,0 0 25px var(--hover-bg),0 12px 30px #0005}
+#kxBubbleRoot .bubble-menu-items .pill-link .pill-label{display:flex;align-items:center;justify-content:center;gap:11px;height:auto;line-height:1.2;position:relative;z-index:1}
+#kxBubbleRoot .pill-label img{width:23px;height:23px;flex:none;object-fit:contain}#kxBubbleRoot .kx-social-arrow{font-size:14px;opacity:.75}
+@media(max-width:899px){#kxBubbleRoot .bubble-menu.fixed{top:calc(70px + env(safe-area-inset-top));right:12px}#kxBubbleRoot .bubble-menu-items.fixed{padding:135px 18px 30px}#kxBubbleRoot .bubble-menu-items .pill-list{max-width:420px;gap:12px;padding:8px}#kxBubbleRoot .bubble-menu-items .pill-list .pill-col{flex:0 0 100%}#kxBubbleRoot .bubble-menu-items .pill-link{min-height:64px;font-size:20px;padding:14px}}
+@media(prefers-reduced-motion:reduce){#kxBubbleRoot .menu-btn{transition:none}}
+</style></head>
 <body><script>try{const a=JSON.parse(localStorage.getItem('ksyusha-appearance-v2')||'{}');const m=['light','dark'].includes(a?.mode)?a.mode:localStorage.getItem('ksyusha-theme');document.body.classList.toggle('dark',m==='dark')}catch{}</script><a class="skip" href="#about">Skip to content</a><header><a class="brand" href="#home">К<span>.</span> <small>KSYUSHA / PORTFOLIO</small></a><span class="edition">INDEPENDENT CREATOR • 2026</span><button id="theme" type="button" aria-label="Toggle color theme" title="Toggle color theme">◐</button></header>
 <nav id="edge" aria-label="Main navigation"><button id="menu" aria-expanded="false" aria-controls="navlinks"><span>MENU</span><span class="bars"><i></i><i></i></span></button><div id="navlinks" inert><small>EXPLORE / 01—05</small><a href="#home" data-roll>Home</a><a href="#about" data-roll>About</a><a href="#work" data-roll>Projects</a><a href="?view=music-visuals" data-roll>Music Visuals</a><a href="#skills" data-roll>Skills</a><a href="#security" data-roll>Research</a><a href="#contact" data-roll>Contact</a></div></nav>
 <main><section id="home" class="hero"><div class="hero-meta"><span>DESIGN / DEVELOPMENT / SECURITY</span><span>01 — INTRODUCTION</span></div><div class="hero-main"><p class="eyebrow">HELLO, I'M</p><h1>KSYUSHA<span>.</span></h1><p class="cyrillic">Ксюша</p><p class="lead">I build digital experiences.<br>I explore how systems work.</p><p class="roles">Software developer · OSINT researcher · Bug bounty hunter · Digital creator</p><div class="actions"><a class="pill primary" href="#work">Explore my work ↘</a><a class="pill" href="https://github.com/y2kbeatzz-dot">GitHub ↗</a><button class="pill" id="kxDigitalCardLaunch" type="button">Digital Card ✧</button><button class="pill" id="kxTextEffectsLaunch" type="button">Text Effects ✧</button></div><div class="kx-hero-visitors"><span id="kxPublicViews" title="Counts one visit per browser with persistent local storage"><span class="kx-visit-orbit" aria-hidden="true">◉</span><span class="kx-visit-copy"><small>COMMUNITY / REACH</small><strong>Unique visitors</strong><img id="kxUniqueBadge" alt="Unique browser visitor count" hidden referrerpolicy="no-referrer"><span id="kxUniqueStatus" role="status">Loading visitor count…</span></span></span></div></div><svg class="stroke" viewBox="0 0 650 660" aria-hidden="true"><path id="trail" pathLength="1" d="M520 5 C340 0 310 220 455 190 C625 155 600 15 455 70 C300 130 365 280 560 255 C690 237 600 420 420 390 C220 360 65 285 115 470 C165 655 460 440 610 655" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round"/></svg><div id="kxHeroCharacter"><div class="kx-character" role="img" aria-label="Anime character wearing headphones"><img class="kx-character-fallback" src="assets/character-cutout.svg" alt="Anime character wearing headphones" width="400" height="400"></div></div><div class="hero-bottom"><span>SCROLL TO EXPLORE ↓</span><span>BUILT WITH CURIOSITY.</span></div></section>
@@ -518,7 +532,7 @@ function BubbleMenu({
     if (isMenuOpen) {
       gsap.set(overlay, { display: 'flex' });
       gsap.killTweensOf([...bubbles, ...labels]);
-      gsap.set(bubbles, { scale: 0, transformOrigin: '50% 50%' }); bubbles.forEach((b,i)=>gsap.set(b,{rotation:innerWidth>=900?menuItems[i].rotation:0}));
+      gsap.set(bubbles, { scale: 0, transformOrigin: '50% 50%' }); bubbles.forEach((b,i)=>gsap.set(b,{rotation:innerWidth>=900?menuItems[i].rotation*.55:0}));
       gsap.set(labels, { y: 24, autoAlpha: 0 });
 
       bubbles.forEach((bubble, i) => {
@@ -572,7 +586,7 @@ function BubbleMenu({
         bubbles.forEach((bubble, i) => {
           const item = menuItems[i];
           if (bubble && item) {
-            const rotation = isDesktop ? (item.rotation ?? 0) : 0;
+            const rotation = isDesktop ? (item.rotation ?? 0)*.55 : 0;
             gsap.set(bubble, { rotation });
           }
         });
@@ -586,22 +600,15 @@ function BubbleMenu({
   return (
     <>
       <nav className={containerClassName} style={style} aria-label="Social navigation">
-        <div className="bubble logo-bubble" aria-label="Logo" style={{ background: menuBg }}>
-          <span className="logo-content">
-            {typeof logo === 'string' ? <img src={logo} alt="Logo" className="bubble-logo" /> : logo}
-          </span>
-        </div>
-
         <button
           type="button"
           className={`bubble toggle-bubble menu-btn ${isMenuOpen ? 'open' : ''}`}
           onClick={handleToggle}
           aria-label={menuAriaLabel}
-          aria-pressed={isMenuOpen}
+          aria-expanded={isMenuOpen}
           style={{ background: menuBg }}
         >
-          <span className="menu-line" style={{ background: menuContentColor }} />
-          <span className="menu-line short" style={{ background: menuContentColor }} />
+          <span className="kx-social-caption">{logo}</span><span className="kx-social-glyph" aria-hidden="true"><span className="menu-line" style={{ background: menuContentColor }} /><span className="menu-line short" style={{ background: menuContentColor }} /></span>
         </button>
       </nav>
       {showOverlay && (
@@ -635,7 +642,7 @@ function BubbleMenu({
                       if (el) labelRefs.current[idx] = el;
                     }}
                   >
-                    {item.icon && <img alt="" src={"https://cdn.simpleicons.org/"+item.icon} width="24" height="24" />} {item.label}
+                    {item.icon ? <img alt="" src={"https://cdn.simpleicons.org/"+item.icon+"/ffffff"} width="26" height="26" /> : <span aria-hidden="true">✦</span>} <span>{item.label}</span><span className="kx-social-arrow" aria-hidden="true">↗</span>
                   </span>
                 </a>
               </li>
