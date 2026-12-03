@@ -52,3 +52,18 @@ body.rgb-mode .kx-v2-effect[data-kx-effect="gradient"],body.rgb-mode .hero h1.kx
 .kx-custom-text-mounted::before,.kx-custom-text-mounted::after{content:none!important}
 .kx-custom-text-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6;visibility:visible!important;opacity:1!important;display:block!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){.kx-custom-text-mounted{color:var(--ink)!important;-webkit-text-fill-color:currentColor!important}.kx-custom-text-mounted>:not(.kx-custom-text-canvas){visibility:visible!important}.kx-custom-text-canvas{display:none!important}}
+
+/* Text mode ownership: prevent independent foil filters and pixel styles from masking the selected effect. */
+.hero h1.kx-v2-effect:is([data-kx-effect="foil"],[data-kx-effect="gradient"],[data-kx-effect="glass"])>span.pixel-letter{background-color:transparent!important;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important}
+.hero h1.kx-v2-effect:is([data-kx-effect="foil"],[data-kx-effect="gradient"],[data-kx-effect="glass"])>span{filter:none!important}
+.hero h1.kx-v2-effect[data-kx-effect="elastic"]>span{transform:none!important}
+.kx-v2-effect.kx-foil-active:not([data-kx-effect="foil"]){filter:none!important}
+.kx-v2-effect[data-kx-effect="tech"]{text-decoration:none;text-shadow:0 0 calc(8px * var(--kx-power)) color-mix(in srgb,var(--kx-hue) 45%,transparent)}
+.hero h1.kx-v2-effect[data-kx-effect="tech"]>span{text-decoration:none;text-shadow:0 0 calc(8px * var(--kx-power)) color-mix(in srgb,var(--kx-hue) 45%,transparent)}
+.kx-v2-effect[data-kx-effect="glass"]{background-image:radial-gradient(circle at var(--kx-x) var(--kx-y),#fff 0%,color-mix(in srgb,var(--kx-hue) 62%,var(--ink)) 46%,var(--ink) 100%);-webkit-text-stroke:.5px color-mix(in srgb,var(--kx-hue) 55%,var(--ink))}
+.hero h1.kx-v2-effect[data-kx-effect="glass"]>span{background-image:radial-gradient(circle at var(--kx-x) var(--kx-y),#fff 0%,color-mix(in srgb,var(--kx-hue) 62%,var(--ink)) 46%,var(--ink) 100%)!important}
+.kx-v2-effect[data-kx-effect="glitch"]{color:var(--ink)}
+body.kx-video-wallpaper .kx-v2-effect:not(.kx-custom-text-mounted):is([data-kx-effect="tech"],[data-kx-effect="depth"],[data-kx-effect="elastic"],[data-kx-effect="light"],[data-kx-effect="glitch"]){color:#f4fff8;filter:drop-shadow(0 1px 2px #14251e)}
+.kx-custom-text-mounted{overflow:visible!important}
+@media(max-width:600px){.kx-v2-effect[data-kx-effect="elastic"]{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.kx-v2-effect,.hero h1.kx-v2-effect>span{animation:none!important;transform:none!important}}
