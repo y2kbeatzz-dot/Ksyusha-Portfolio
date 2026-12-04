@@ -3,20 +3,20 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)"),q=(s,el=document)=>e
 function read(key,def){try{return {...def,...JSON.parse(localStorage.getItem(key)||"{}")}}catch{return {...def}}}
 function write(key,obj){try{localStorage.setItem(key,JSON.stringify(obj))}catch{}}
 try{const gallery=q("#gallery");
-if(gallery){const cards=[...gallery.querySelectorAll("button")];if(cards.length>1){
-const key="kx-carousel-v2",cfg=read(key,{speed:14,auto:true}),n=cards.length,step=360/n;let angle=0,target=null,raf=0,last=0,visible=true,over=false,drag=null,blockClick=0,velocity=0;
+if(gallery){let cards=[...gallery.querySelectorAll("button")];if(cards.length){
+const key="kx-carousel-v2",cfg=read(key,{speed:14,auto:true});let n=cards.length,step=360/n;let angle=0,target=null,raf=0,last=0,visible=true,over=false,drag=null,blockClick=0,velocity=0;
 gallery.classList.add("kx-cylinder");gallery.setAttribute("aria-label","Circular featured project gallery");
 const ctl=document.createElement("div");ctl.className="kx-carousel-controls";ctl.innerHTML='<button type="button" data-prev aria-label="Previous project">←</button><button type="button" data-next aria-label="Next project">→</button><label>Autoplay <input type="checkbox" data-auto></label><label>Speed <input type="range" min="0" max="30" data-speed></label>';gallery.after(ctl);
 const auto=q("[data-auto]",ctl),speed=q("[data-speed]",ctl);auto.checked=cfg.auto;speed.value=cfg.speed;
 function norm(a){return ((a+180)%360+360)%360-180}
-function render(){const w=gallery.clientWidth,h=gallery.clientHeight,cw=Math.min(220,Math.max(105,w*.27)),radius=Math.min(w*.39,Math.max(cw*.95,(w-cw)*.43)),rise=Math.min(h*.37,165);gallery.style.setProperty("--kc-width",cw+"px");cards.forEach((b,i)=>{const a=norm(i*step+angle),rad=a*Math.PI/180,depth=Math.cos(rad),x=Math.sin(rad)*radius,rear=(1-depth)/2;b.style.setProperty("--kc-x",x+"px");b.style.setProperty("--kc-y",(-rise*rear)+"px");b.style.setProperty("--kc-z",(-rear*radius*.48)+"px");b.style.setProperty("--kc-angle",(-Math.sin(rad)*32)+"deg");b.style.setProperty("--kc-scale",String(1-rear*.28));b.style.setProperty("--kc-layer",String(Math.round((depth+1)*100)+1));b.style.setProperty("--kc-opacity",String(1-rear*.42));b.style.setProperty("--kc-bright",String(1-rear*.20));b.style.pointerEvents="";b.tabIndex=0;b.removeAttribute("aria-hidden")})}
+function render(){if(!n)return;const w=gallery.clientWidth,h=gallery.clientHeight,cw=Math.min(220,Math.max(105,w*.27)),radius=Math.min(w*.39,Math.max(cw*.95,(w-cw)*.43)),rise=Math.min(h*.37,165);gallery.style.setProperty("--kc-width",cw+"px");cards.forEach((b,i)=>{const a=norm(i*step+angle),rad=a*Math.PI/180,depth=Math.cos(rad),x=Math.sin(rad)*radius,rear=(1-depth)/2;b.style.setProperty("--kc-x",x+"px");b.style.setProperty("--kc-y",(-rise*rear)+"px");b.style.setProperty("--kc-z",(-rear*radius*.48)+"px");b.style.setProperty("--kc-angle",(-Math.sin(rad)*32)+"deg");b.style.setProperty("--kc-scale",String(1-rear*.28));b.style.setProperty("--kc-layer",String(Math.round((depth+1)*100)+1));b.style.setProperty("--kc-opacity",String(1-rear*.42));b.style.setProperty("--kc-bright",String(1-rear*.20));b.style.pointerEvents="";b.tabIndex=0;b.removeAttribute("aria-hidden")})}
 function wake(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(tick)}
 function tick(t){raf=0;const dt=last?Math.min(.05,(t-last)/1000):0;last=t;if(!visible||document.hidden)return;
 if(target!==null){const d=target-angle;if(reduce.matches||Math.abs(d)<.1){angle=target;target=null}else angle+=d*Math.min(1,dt*10)}
 else if(!drag&&!reduce.matches&&cfg.auto&&!over&&!gallery.contains(document.activeElement))angle-=Number(cfg.speed)*dt;
 render();if(target!==null||(!reduce.matches&&cfg.auto&&!over&&!gallery.contains(document.activeElement)&&!drag))wake();else last=0}
-function focusIndex(i){const raw=-i*step;target=angle+norm(raw-angle);if(reduce.matches){angle=target;target=null;render()}else wake();cards[i].click()}
-function current(){return ((Math.round(-angle/step)%n)+n)%n}
+function focusIndex(i){if(!n||!cards[i])return;const raw=-i*step;target=angle+norm(raw-angle);if(reduce.matches){angle=target;target=null;render()}else wake();cards[i].click()}
+function current(){if(!n)return 0;return ((Math.round(-angle/step)%n)+n)%n}
 q("[data-prev]",ctl).onclick=()=>focusIndex((current()+n-1)%n);q("[data-next]",ctl).onclick=()=>focusIndex((current()+1)%n);
 auto.onchange=()=>{cfg.auto=auto.checked;write(key,cfg);wake()};speed.oninput=()=>{cfg.speed=+speed.value;write(key,cfg);wake()};
 gallery.addEventListener("pointerenter",()=>{over=true});gallery.addEventListener("pointerleave",()=>{over=false;wake()});
@@ -26,7 +26,7 @@ gallery.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)retur
 function end(e){if(!drag||drag.id!==e.pointerId)return;if(drag.moved){blockClick=performance.now()+300;target=Math.round((angle+velocity*90*.6)/step)*step;wake()}drag=null;gallery.classList.remove("kx-dragging");wake()}
 gallery.addEventListener("pointerup",end);gallery.addEventListener("pointercancel",end);gallery.addEventListener("lostpointercapture",end);
 gallery.addEventListener("click",e=>{if(e.isTrusted&&performance.now()<blockClick){e.preventDefault();e.stopImmediatePropagation()}},true);
-cards.forEach((b,i)=>b.addEventListener("click",e=>{if(e.isTrusted){target=angle+norm(-i*step-angle);wake()}}));
+gallery.addEventListener("click",e=>{const b=e.target.closest("button"),i=cards.indexOf(b);if(e.isTrusted&&i>=0){target=angle+norm(-i*step-angle);wake()}});new MutationObserver(()=>{cards=[...gallery.querySelectorAll("button")];n=cards.length;step=n?360/n:360;angle=0;target=null;last=0;render();wake()}).observe(gallery,{childList:true});
 if("IntersectionObserver"in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(!visible){cancelAnimationFrame(raf);raf=0;last=0}else wake()}).observe(gallery);
 document.addEventListener("visibilitychange",()=>{last=0;wake()});window.addEventListener("resize",render);reduce.addEventListener?.("change",wake);render();wake();
 }}}catch(error){console.warn("Project gallery:",error)}
