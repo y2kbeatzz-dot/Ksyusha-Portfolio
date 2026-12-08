@@ -8,6 +8,7 @@ on:
   schedule:
     - cron: '23 * * * *'
 permissions:
+  actions: read
   contents: read
   issues: read
   pages: write
@@ -86,9 +87,27 @@ jobs:
           REVIEW_BLOCKLIST: ${{ secrets.REVIEW_BLOCKLIST }}
         run: python3 .github/scripts/filter_reviews.py
       - uses: actions/upload-pages-artifact@v3
+        id: pages_upload
         with:
           path: _site
+          name: github-pages-${{ github.run_attempt }}
+      - name: Wait for the uploaded Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+          ARTIFACT_ID: ${{ steps.pages_upload.outputs.artifact_id }}
+        run: |
+          set -eu
+          for attempt in {1..10}; do
+            found=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$ARTIFACT_NAME" --jq '.artifacts[] | select(.expired == false) | .id' 2>/dev/null || true)
+            if [[ -n "$ARTIFACT_ID" && "$found" == "$ARTIFACT_ID" ]]; then exit 0; fi
+            sleep 3
+          done
+          echo 'Pages artifact did not become visible to the deployment API.' >&2
+          exit 1
       - uses: actions/deploy-pages@v4
         id: deployment
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
 
 # Redeploy requested: 2026-11-26
