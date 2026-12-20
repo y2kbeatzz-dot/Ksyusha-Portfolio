@@ -349,3 +349,25 @@ body[data-after-hours] #home .hero-main h1{color:var(--accent)}
  #home .lead{font-size:clamp(1.25rem,5.6vw,1.6rem)}
  #home .hero-main .roles{margin-block:.75rem 1.1rem}
 }
+
+/* A real, locally hosted black-metal display face, selected through Text Effects. */
+@font-face{font-family:"Thorn Chapel";src:url("assets/thorn-chapel.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
+body[data-palette] [data-kx-effect="thorn"],body[data-palette] #home .hero-main [data-kx-effect="thorn"],body[data-palette] .section-head h2[data-kx-effect="thorn"],body[data-palette][data-thorn-headings] .section-head h2:not([data-kx-effect]),body[data-palette] #home .hero-main h1[data-kx-effect="thorn"]>span{
+ font-family:"Thorn Chapel","Metal Mania","Baskerville",Georgia,serif;font-weight:400;line-height:1.23;letter-spacing:.055em;
+ color:var(--ink);-webkit-text-fill-color:currentColor;transform:none;animation:none;filter:none;
+}
+body[data-palette] #home .hero-main h1[data-kx-effect="thorn"]>span{letter-spacing:inherit!important}
+body[data-after-hours] #home .hero-main h1[data-kx-effect="thorn"],body[data-after-hours] #home .hero-main h1[data-kx-effect="thorn"]>span{color:var(--accent)}
+.kx-v2-options button[data-mode="thorn"]{font-family:"Thorn Chapel",Georgia,serif;font-size:1.05rem;letter-spacing:.045em;line-height:1.3}
+.kx-v2-options button[data-mode="thorn"][aria-pressed=true]{outline:1px solid var(--accent);outline-offset:1px}
+@media(max-width:420px){body[data-palette] #home .hero-main h1[data-kx-effect="thorn"]{font-size:clamp(2.33rem,11vw,2.9rem)}}
+
+/* Each section gets its own seal rather than repeating the same stamped artwork. */
+[data-palette=blackcherry] #home .gothic-edition img{content:url("assets/sigil-pentagram.svg")}
+[data-palette=blackcherry] .kx-ghost-press i{width:clamp(65px,14vw,155px);aspect-ratio:1;background-size:contain;background-position:center;background-repeat:no-repeat;opacity:.28}
+[data-palette=blackcherry] #home>.kx-ghost-press i{background-image:url("assets/sigil-lucifer.svg");bottom:16%;right:8%;transform:rotate(-11deg)}
+[data-palette=blackcherry] #about>.kx-ghost-press i{background-image:url("assets/sigil-leviathan.svg");bottom:15%;right:10%;transform:rotate(8deg)}
+[data-palette=blackcherry] #work>.kx-ghost-press i{background-image:url("assets/sigil-goat.svg");bottom:7%;right:6%;transform:rotate(-6deg)}
+[data-palette=blackcherry] #skills>.kx-ghost-press i{background-image:url("assets/sigil-cross.svg");bottom:12%;right:6%;transform:rotate(12deg)}
+[data-palette=blackcherry] #security>.kx-ghost-press i{background-image:url("assets/sigil-pentagram.svg");bottom:7%;right:15%;transform:none}
+body[data-palette=blackcherry]:not(.dark) .kx-ghost-press i{opacity:.40;filter:brightness(.7)}
