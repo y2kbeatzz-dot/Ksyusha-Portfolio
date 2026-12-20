@@ -371,28 +371,3 @@ body[data-after-hours] #home .hero-main h1[data-kx-effect="thorn"],body[data-aft
 [data-palette=blackcherry] #skills>.kx-ghost-press i{background-image:url("assets/sigil-cross.svg");bottom:12%;right:6%;transform:rotate(12deg)}
 [data-palette=blackcherry] #security>.kx-ghost-press i{background-image:url("assets/sigil-pentagram.svg");bottom:7%;right:15%;transform:none}
 body[data-palette=blackcherry]:not(.dark) .kx-ghost-press i{opacity:.40;filter:brightness(.7)}
-
-/* On phones the Socials control and the open list have their own space in the hero. */
-#kxMobileSocials:empty{display:none}
-@media(max-width:899px){
- #kxMobileSocials{width:min(100%,430px);margin-block:10px 0}
- #kxMobileSocials #kxBubbleRoot .bubble-menu.fixed{
-  position:static;inset:auto;z-index:auto;width:fit-content;max-width:100%;padding:0;margin:0
- }
- #kxMobileSocials #kxBubbleRoot .menu-btn{min-height:44px;height:44px;padding-inline:14px;gap:9px;transform:none}
- #kxMobileSocials #kxBubbleRoot .bubble-menu-items.fixed{
-  position:static;inset:auto;z-index:auto;max-height:none;min-height:0;width:100%;height:auto;
-  padding:8px 0 0;overflow:visible;background:none;box-shadow:none;backdrop-filter:none
- }
- #kxMobileSocials #kxBubbleRoot .pill-list{
-  display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:0;padding:0;width:100%;max-width:none
- }
- #kxMobileSocials #kxBubbleRoot .pill-col{width:auto;max-width:none;margin:0!important}
- #kxMobileSocials #kxBubbleRoot .pill-link{min-height:44px;padding:5px 11px;font-size:14px}
- #kxMobileSocials #kxBubbleRoot .pill-label{justify-content:flex-start;min-width:0;width:100%}
- #kxMobileSocials #kxBubbleRoot .kx-social-warp-wrap{width:auto;flex:1;min-width:0;height:34px}
- #kxMobileSocials #kxBubbleRoot .kx-social-arrow{margin-inline-start:auto}
-}
-@media(min-width:530px) and (max-width:899px){
- #kxMobileSocials #kxBubbleRoot .pill-list{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
