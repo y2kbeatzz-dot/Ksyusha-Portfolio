@@ -46,7 +46,7 @@ body[data-palette=blackcherry].dark{--bg:#090709;--ink:#fff1e9;--muted:#cdb6b7;-
 /* Blood & Iron. Decorative art doesn't capture input or animate. */
 .blood-art,.gothic-counterseal{display:none}
 body.dark[data-palette=blackcherry][data-background=gradient]{background:radial-gradient(ellipse at 77% 10%,#48101e 0,transparent 46%),radial-gradient(ellipse at 20% 57%,#1d0a0e 0,transparent 42%),linear-gradient(150deg,#14090c,#090709 56%,#1c090d)}
-[data-palette=blackcherry] .blood-art{display:block;position:absolute;inset:0 0 auto;height:min(62vw,535px);pointer-events:none;z-index:-1;opacity:.9;background:url("assets/blood-ink.svg") top center/100% auto no-repeat}
+[data-palette=blackcherry] .blood-art{display:block;position:absolute;inset:0 0 auto;height:min(63vw,590px);pointer-events:none;z-index:-1;opacity:1;background:url("assets/blood-ink.svg?v=2") top center/100% auto no-repeat}
 [data-palette=blackcherry]:not(.dark) .blood-art{opacity:.38}
 [data-palette=blackcherry] .gothic-counterseal{display:block;position:absolute;right:6.7%;top:16%;z-index:2;width:clamp(68px,8vw,122px);transform:rotate(11deg);pointer-events:none;filter:drop-shadow(0 8px 13px #0009)}
 [data-palette=blackcherry] .gothic-counterseal img{display:block;width:100%;height:auto}
@@ -57,8 +57,10 @@ body.dark[data-palette=blackcherry][data-background=gradient]{background:radial-
 [data-palette=blackcherry] .hero-meta{border-image:linear-gradient(90deg,var(--line),transparent) 1}
 [data-palette=blackcherry] .section::before{height:22px;top:-11px;left:5%;right:5%;background:url("assets/iron-sigil.svg") center/22px 22px no-repeat,linear-gradient(90deg,transparent,var(--line) 14%,var(--accent) 50%,var(--line) 86%,transparent) center/100% 1px no-repeat}
 @media(max-width:760px){
- [data-palette=blackcherry] .blood-art{height:230px;background-size:205% auto;background-position:73% top;opacity:.7}
+ [data-palette=blackcherry] .blood-art{height:305px;background-size:245% auto;background-position:95% top;opacity:.9}
  [data-palette=blackcherry] .gothic-counterseal{right:6%;top:auto;bottom:215px;width:65px}
  [data-palette=blackcherry] .hero-main{padding-block:1.8rem}
 }
 @media(max-width:380px){[data-palette=blackcherry] .gothic-counterseal{bottom:175px}}
+
+@media(prefers-reduced-motion:reduce){[data-palette=blackcherry] .blood-art{background-image:url("assets/blood-ink-still.svg")}}
