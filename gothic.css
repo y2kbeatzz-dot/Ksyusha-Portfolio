@@ -64,3 +64,11 @@ body.dark[data-palette=blackcherry][data-background=gradient]{background:radial-
 @media(max-width:380px){[data-palette=blackcherry] .gothic-counterseal{bottom:175px}}
 
 @media(prefers-reduced-motion:reduce){[data-palette=blackcherry] .blood-art{background-image:url("assets/blood-ink-still.svg")}}
+
+[data-palette=blackcherry] #kx-calico-sprite{filter:grayscale(1) sepia(1) saturate(3.3) hue-rotate(322deg) drop-shadow(0 0 3px #810515)}
+[data-palette=blackcherry] #kx-calico-sprite[data-kind=hover]{filter:grayscale(1) sepia(1) saturate(3.8) hue-rotate(322deg) drop-shadow(0 0 4px #a71727)}
+.kx-blood-cursor-trace{display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147483646}
+html.kx-calico-drawn body[data-palette=blackcherry]>.kx-blood-cursor-trace{display:block}
+.kx-blood-cursor-trace i{position:absolute;opacity:0;width:5px;height:7px;border-radius:55% 50% 65% 65%;background:radial-gradient(at 31% 32%,#ff6b68,#a91329 43%,#47020c 85%);box-shadow:0 0 4px #a31329}
+[data-palette=blackcherry] .portfolio-cursor,[data-palette=blackcherry] .portfolio-cursor-trail{color:#b81229;border-color:#e93d48}
+@media(prefers-reduced-motion:reduce),(pointer:coarse){.kx-blood-cursor-trace{display:none!important}}
