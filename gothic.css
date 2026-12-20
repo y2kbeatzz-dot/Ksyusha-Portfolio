@@ -266,3 +266,15 @@ body[data-palette=blackcherry]:is([data-background=gradient],[data-background=au
 [data-palette=blackcherry].kx-video-wallpaper #personalWallpaper::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#13070cc9,transparent 90%);opacity:.55}
 [data-palette=blackcherry].kx-video-wallpaper:not(.dark) #personalWallpaper::before{background:linear-gradient(90deg,#e8d7bc99,transparent 85%);opacity:.47}
 @media(max-width:760px){[data-palette=blackcherry] .kx-ghost-readable{margin-bottom:26px;font-size:15px;max-width:94%}}
+
+#kxFlashWarning{width:min(480px,calc(100vw - 28px));max-height:calc(100dvh - 28px);border-radius:12px;border:1px solid var(--line);padding:0;background:var(--paper);color:var(--ink);box-shadow:0 20px 65px #0009}
+#kxFlashWarning::backdrop{background:#09050bd9}
+.kx-flash-inner{padding:clamp(18px,5vw,30px)}
+.kx-flash-kicker{font:750 .67rem/1.4 ui-monospace,monospace;letter-spacing:.12em;color:var(--accent);margin:0 0 12px}
+#kxFlashTitle{font:700 clamp(25px,6vw,37px)/1.05 system-ui,sans-serif;letter-spacing:-.045em;margin:0 0 13px}
+#kxFlashDescription{font-size:.98rem;line-height:1.57;margin:0}
+.kx-flash-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.kx-flash-actions button{min-height:44px;border-radius:6px;padding:8px 12px;background:var(--panel);color:var(--ink);border:1px solid var(--line);font-weight:650}
+#kxFlashCancel{border-color:var(--accent)}
+.kx-flash-actions button:hover{border-color:var(--accent)}
+.kx-flash-actions button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
