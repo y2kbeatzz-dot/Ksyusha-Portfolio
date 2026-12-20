@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
 <defs>
- <radialGradient id="ember"><stop stop-color="#d7578b" stop-opacity=".33"/><stop offset="1" stop-color="#bf305e" stop-opacity="0"/></radialGradient>
- <linearGradient id="silver" x2="100%" y2="100%"><stop stop-color="#a77488"/><stop offset=".45" stop-color="#f7e1e9"/><stop offset="1" stop-color="#9a5c75"/></linearGradient>
- <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke="#d88da9" stroke-width=".55" opacity=".35"/></pattern>
+ <radialGradient id="ember"><stop stop-color="#e71837" stop-opacity=".33"/><stop offset="1" stop-color="#8d0019" stop-opacity="0"/></radialGradient>
+ <linearGradient id="silver" x2="100%" y2="100%"><stop stop-color="#a77488"/><stop offset=".45" stop-color="#f3e0c7"/><stop offset="1" stop-color="#a93741"/></linearGradient>
+ <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke="#ac2a35" stroke-width=".55" opacity=".35"/></pattern>
  <path id="thorn" d="M200 21C122 47 56 99 48 173C33 247 48 345 113 398C142 422 178 441 200 460M48 184l-23-21 20 0-7-29 16 15 5-28 10 13M45 255l-20-13 20-5-12-23 13 7M58 317l-20-7 13-10-16-17 17 4M84 367l-26-8 15-5-10-21 16 9M118 403l-25 2 12-12-16-12 16 2M157 429l-23 6 6-13-15-6 13-3"/>
 </defs>
 <ellipse cx="200" cy="226" rx="192" ry="218" fill="url(#ember)"/>
-<path d="M200 38C145 68 73 93 64 172v90c0 87 62 145 136 183 74-38 136-96 136-183v-90C327 93 255 68 200 38Z" fill="url(#hatch)" opacity=".7" stroke="#8e4b68"/>
+<path d="M200 38C145 68 73 93 64 172v90c0 87 62 145 136 183 74-38 136-96 136-183v-90C327 93 255 68 200 38Z" fill="url(#hatch)" opacity=".7" stroke="#992333"/>
 <g stroke="url(#silver)" fill="none" stroke-linejoin="round">
  <path d="M200 31C143 58 72 86 58 163C44 228 58 322 101 370c23 27 59 56 99 76 40-20 76-49 99-76 43-48 57-142 43-207-14-77-85-105-142-132Z" stroke-width="1.5"/>
  <use href="#thorn"/><use href="#thorn" transform="translate(400) scale(-1 1)"/>
@@ -14,7 +14,7 @@
  <path d="M200 331 130 116 313 249 87 249 270 116Z" stroke-width="2.6" opacity=".92"/>
  <path d="M200 13v37m-18-18h36M200 427v35m-16-17h32M73 117l-11-12-11 12 11 12Zm229 249 11-12 11 12-11 12Z" opacity=".72"/>
 </g>
-<g fill="#edafc9"><path d="m200 55 5 11-5 11-5-11Zm0 324 5 11-5 11-5-11ZM26 211l5 10-5 10-5-10Zm348 0 5 10-5 10-5-10Z"/></g>
-<path d="M100 389h200l12 16-12 16H100l-12-16Z" fill="#1a101b" stroke="#c48ca4"/>
-<text x="200" y="410" fill="#ffe6f1" text-anchor="middle" font-family="Georgia,serif" font-size="15" letter-spacing="3">KSYUSHA / КСЮША</text>
+<g fill="#ff5a63"><path d="m200 55 5 11-5 11-5-11Zm0 324 5 11-5 11-5-11ZM26 211l5 10-5 10-5-10Zm348 0 5 10-5 10-5-10Z"/></g>
+<path d="M100 389h200l12 16-12 16H100l-12-16Z" fill="#17060a" stroke="#bd5a60"/>
+<text x="200" y="410" fill="#fff1e9" text-anchor="middle" font-family="Georgia,serif" font-size="15" letter-spacing="3">KSYUSHA / КСЮША</text>
 </svg>

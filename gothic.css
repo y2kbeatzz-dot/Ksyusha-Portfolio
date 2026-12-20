@@ -1,6 +1,6 @@
 /* Black Cherry: gothic editorial type, etched silver, and a black cherry palette. */
 .gothic-crest,.gothic-edition{display:none}
-body[data-palette=blackcherry].dark{--bg:#100b12;--ink:#f8edf3;--muted:#c9b6c3;--line:#59404e;--panel:#281420;--accent:#f6a0bf;--bright:#713048;--paper:#190f19}
+body[data-palette=blackcherry].dark{--bg:#090709;--ink:#fff1e9;--muted:#cdb6b7;--line:#623439;--panel:#210e13;--accent:#ff7277;--bright:#6d0816;--paper:#130b0e}
 [data-palette=blackcherry] .gothic-edition{display:block;color:var(--accent);font:650 .68rem/1.55 ui-monospace,monospace;letter-spacing:.22em;margin:0 0 1.5rem}
 [data-palette=blackcherry] .hero{border-inline:1px solid var(--line)}
 [data-palette=blackcherry] .hero-meta,[data-palette=blackcherry] .hero-bottom{padding-block:.85rem;border-block:1px solid var(--line);gap:.9rem}
@@ -42,3 +42,23 @@ body[data-palette=blackcherry].dark{--bg:#100b12;--ink:#f8edf3;--muted:#c9b6c3;-
 [data-palette=blackcherry] #menu .bars i{background:currentColor}
 [data-palette=blackcherry] .hero button.pill{background:var(--paper);color:var(--ink)}
 [data-palette=blackcherry] .hero button.pill:hover{background:var(--panel)}
+
+/* Blood & Iron. Decorative art doesn't capture input or animate. */
+.blood-art,.gothic-counterseal{display:none}
+body.dark[data-palette=blackcherry][data-background=gradient]{background:radial-gradient(ellipse at 77% 10%,#48101e 0,transparent 46%),radial-gradient(ellipse at 20% 57%,#1d0a0e 0,transparent 42%),linear-gradient(150deg,#14090c,#090709 56%,#1c090d)}
+[data-palette=blackcherry] .blood-art{display:block;position:absolute;inset:0 0 auto;height:min(62vw,535px);pointer-events:none;z-index:-1;opacity:.9;background:url("assets/blood-ink.svg") top center/100% auto no-repeat}
+[data-palette=blackcherry]:not(.dark) .blood-art{opacity:.38}
+[data-palette=blackcherry] .gothic-counterseal{display:block;position:absolute;right:6.7%;top:16%;z-index:2;width:clamp(68px,8vw,122px);transform:rotate(11deg);pointer-events:none;filter:drop-shadow(0 8px 13px #0009)}
+[data-palette=blackcherry] .gothic-counterseal img{display:block;width:100%;height:auto}
+[data-palette=blackcherry] #kxHeroCharacter :is(canvas,img){filter:grayscale(1) sepia(.23) contrast(1.08) drop-shadow(0 0 18px #760f26)}
+[data-palette=blackcherry] .hero .eyebrow{color:var(--muted)}
+[data-palette=blackcherry] .hero h1{letter-spacing:-.065em}
+[data-palette=blackcherry] .hero h1.kx-v2-effect{filter:drop-shadow(2px 4px 0 #570a14)}
+[data-palette=blackcherry] .hero-meta{border-image:linear-gradient(90deg,var(--line),transparent) 1}
+[data-palette=blackcherry] .section::before{height:22px;top:-11px;left:5%;right:5%;background:url("assets/iron-sigil.svg") center/22px 22px no-repeat,linear-gradient(90deg,transparent,var(--line) 14%,var(--accent) 50%,var(--line) 86%,transparent) center/100% 1px no-repeat}
+@media(max-width:760px){
+ [data-palette=blackcherry] .blood-art{height:230px;background-size:205% auto;background-position:73% top;opacity:.7}
+ [data-palette=blackcherry] .gothic-counterseal{right:6%;top:auto;bottom:215px;width:65px}
+ [data-palette=blackcherry] .hero-main{padding-block:1.8rem}
+}
+@media(max-width:380px){[data-palette=blackcherry] .gothic-counterseal{bottom:175px}}

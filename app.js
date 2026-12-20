@@ -54,7 +54,7 @@ function schedule(){if(!queued){queued=true;requestAnimationFrame(motion)}}addEv
 (()=>{
 const q=s=>document.querySelector(s), body=document.body, theme=q("#theme"), hero=q("#home");
 const palettes={
- blackcherry:["#100b12","#f8edf3","#c9b6c3","#59404e","#281420","#f6a0bf","#713048","#190f19"],
+ blackcherry:["#090709","#fff1e9","#cdb6b7","#623439","#210e13","#ff7277","#6d0816","#130b0e"],
  emerald:["#edf0e8","#203d30","#576d5d","#b9c8b9","#dce7d9","#00855d","#9eea9c","#f8f9f3"],
  forest:["#18362b","#e7f3df","#b6c9b6","#426353","#254a39","#a3e9a6","#a3e9a6","#214336"],
  lavender:["#f2edfa","#392c55","#675d7f","#cfc2df","#e5dcf3","#7548a8","#c4a0ff","#faf7ff"],
