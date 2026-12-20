@@ -148,3 +148,32 @@ body[data-palette=blackcherry]:is([data-background=gradient],[data-background=au
 }
 [data-palette=blackcherry] #kx-calico-sprite{filter:grayscale(1) sepia(1) saturate(3.3) hue-rotate(322deg)}
 [data-palette=blackcherry] #kx-calico-sprite[data-kind=hover]{filter:grayscale(1) sepia(1) saturate(3.8) hue-rotate(322deg)}
+
+/* Static photocopy-zine treatment, with no additional animation or filters on scroll. */
+.kx-zine-poster,.kx-zine-quote,.kx-zine-seal-line,.kx-zine-footer-mark{display:none}
+[data-palette=blackcherry] .kx-zine-seal-line{display:flex;align-items:center;gap:.4rem;color:var(--accent);font:700 .6rem ui-monospace,monospace;letter-spacing:.21em;margin:.75rem 0 0}
+[data-palette=blackcherry] :is(.kx-zine-seal-line i,.kx-zine-stamp,.kx-zine-footer-mark){display:block;background:url("assets/chapel-seals.svg") 0 center/300% 100% no-repeat;width:27px;height:27px;flex:none}
+[data-palette=blackcherry] .kx-zine-seal-line i:nth-child(2),[data-palette=blackcherry] .kx-zine-quote[data-mark="II"] .kx-zine-stamp{background-position:50% center}
+[data-palette=blackcherry] .kx-zine-seal-line i:nth-child(3),[data-palette=blackcherry] .kx-zine-quote[data-mark="III"] .kx-zine-stamp{background-position:right center}
+[data-palette=blackcherry] .kx-zine-seal-line span{margin-left:.6rem}
+[data-palette=blackcherry] .kx-zine-poster{display:block;pointer-events:none;position:absolute;inset:0;overflow:hidden;z-index:-1}
+[data-palette=blackcherry] .kx-zine-poster span{position:absolute;right:4vw;top:13%;text-align:right;font-family:Impact,"Arial Narrow","Helvetica Neue",sans-serif;font-size:clamp(85px,17vw,255px);font-weight:950;line-height:.82;letter-spacing:-.10em;transform:scaleX(.59);transform-origin:right top;color:#9913232b}
+[data-palette=blackcherry] .kx-zine-poster span:nth-child(2){right:2vw;top:24%;color:transparent;-webkit-text-stroke:1px #db616437}
+[data-palette=blackcherry] .kx-zine-poster span:last-child{top:auto;bottom:17%;right:4vw;font:750 .64rem ui-monospace,monospace;letter-spacing:.24em;color:var(--muted);transform:rotate(-90deg);transform-origin:right center}
+[data-palette=blackcherry] .hero h1{font-family:Impact,"Arial Narrow","Helvetica Neue",sans-serif;font-weight:900;letter-spacing:-.083em;text-transform:uppercase;line-height:.83}
+[data-palette=blackcherry] .hero h1[aria-label]::after{content:attr(aria-label);position:absolute;inset:0 auto auto 3px;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--accent) 50%,transparent);transform:translate(3px,-4px) scaleY(1.15);transform-origin:left bottom;pointer-events:none;opacity:.6}
+[data-palette=blackcherry] .hero h1{position:relative}
+[data-palette=blackcherry] .kx-zine-quote{display:flex;gap:clamp(10px,2vw,24px);align-items:center;width:fit-content;max-width:100%;position:relative;margin:0 0 clamp(18px,3vw,37px);padding:.72rem clamp(11px,2.1vw,28px) .72rem .7rem;border-inline-start:3px double var(--accent);border-block:1px solid var(--line);background:linear-gradient(105deg,var(--paper),color-mix(in srgb,var(--paper) 68%,transparent));transform:rotate(-1deg)}
+[data-palette=blackcherry] .kx-zine-stamp{width:clamp(37px,5vw,65px);height:clamp(37px,5vw,65px)}
+[data-palette=blackcherry] .kx-zine-quote blockquote{color:var(--ink);font:750 clamp(1rem,2.7vw,2.15rem)/1.01 "Baskerville",Georgia,serif;letter-spacing:-.025em;font-style:italic;margin:0 0 .39rem}
+[data-palette=blackcherry] .kx-zine-quote figcaption{color:var(--muted);font:600 .63rem/1.5 ui-monospace,monospace;letter-spacing:.04em}
+[data-palette=blackcherry] .kx-zine-quote a:hover{text-decoration:underline;text-underline-offset:3px}
+[data-palette=blackcherry] .kx-zine-quote[data-mark="II"],[data-palette=blackcherry] .kx-zine-quote[data-mark="VI"]{transform:rotate(1deg)}
+[data-palette=blackcherry]:not(.dark) :is(.kx-zine-seal-line i,.kx-zine-stamp,.kx-zine-footer-mark){filter:brightness(.57) saturate(1.4)}
+@media(max-width:760px){
+ [data-palette=blackcherry] .kx-zine-poster span{top:auto;bottom:13%;right:7vw}
+ [data-palette=blackcherry] .kx-zine-poster span:nth-child(2){top:auto;bottom:9%;right:3vw}
+ [data-palette=blackcherry] .kx-zine-poster span:last-child{display:none}
+ [data-palette=blackcherry] .kx-zine-quote{width:100%;margin-bottom:20px}
+ [data-palette=blackcherry] .hero h1[aria-label]::after{transform:translate(2px,-3px) scaleY(1.12)}
+}
