@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 590" preserveAspectRatio="xMidYMin slice"><style>
+ .fall {opacity:0;animation:fall var(--time) linear var(--delay) infinite}
+ .bead {transform-origin:0 0;animation:bead var(--time) linear var(--delay) infinite}
+ @keyframes bead {0%,15%{transform:scale(.45,.35)} 41%{transform:scale(.95,1.06)} 51%{transform:scale(.72,1.48)} 54%,100%{transform:scale(.45,.35)}}
+ @keyframes fall {0%,51%{opacity:0;transform:translate(0,0) scale(.7,1.35)} 52%{opacity:1;transform:translate(0,4px) scale(.76,1.28);animation-timing-function:cubic-bezier(.55,.02,.95,.5)} 87%{opacity:.94;transform:translate(7px,var(--distance)) scale(.8,1.12)} 97%,100%{opacity:0;transform:translate(8px,calc(var(--distance) + 28px)) scale(.7,1.25)}}
+ @media(prefers-reduced-motion:reduce){.fall,.bead{animation:none}.fall{opacity:0}.bead{transform:scale(.84,.91)}}
+</style><defs><radialGradient id="drop" cx=".34" cy=".67" r=".7"><stop stop-color="#bc1d2b"/><stop offset=".36" stop-color="#6c0716"/><stop offset=".73" stop-color="#290006"/><stop offset="1" stop-color="#130002"/></radialGradient><g id="teardrop">
+  <path d="M0-10C-1.1-4-5 0-5 5.8C-5 9.6-2.9 12 0 12C3.1 12 5 9.2 5 5.8C5 0 1-3 0-10Z" fill="url(#drop)" stroke="#8c0d1a" stroke-width=".48"/>
+  <path d="M-2.4 2.1Q-3.7 5-2.5 7.1" stroke="#ef7668" stroke-opacity=".7" stroke-width=".77" stroke-linecap="round" fill="none"/>
+  <ellipse cx="2" cy="8.9" rx=".8" ry=".44" fill="#e24448" opacity=".65"/>
+ </g></defs><g transform="translate(34 112) scale(1.08)" style="--time:5.9s;--delay:-2.2s;--distance:238px"><g class="bead"><use href="#teardrop"/></g><g class="fall"><use href="#teardrop"/></g></g>
+<g transform="translate(86 110) scale(0.75)" style="--time:6.7s;--delay:-4.3s;--distance:256px"><g class="bead"><use href="#teardrop"/></g><g class="fall"><use href="#teardrop"/></g></g>
+<g transform="translate(1008 106) scale(0.78)" style="--time:6.3s;--delay:-0.8s;--distance:252px"><g class="bead"><use href="#teardrop"/></g><g class="fall"><use href="#teardrop"/></g></g>
+<g transform="translate(1117 106) scale(0.82)" style="--time:4.7s;--delay:-3.5s;--distance:215px"><g class="bead"><use href="#teardrop"/></g><g class="fall"><use href="#teardrop"/></g></g>
+<g transform="translate(1224 174) scale(1)" style="--time:5.7s;--delay:-4.8s;--distance:268px"><g class="bead"><use href="#teardrop"/></g><g class="fall"><use href="#teardrop"/></g></g>
+<g transform="translate(1271 197) scale(1.22)" style="--time:6.4s;--delay:-3.2s;--distance:290px"><g class="bead"><use href="#teardrop"/></g><g class="fall"><use href="#teardrop"/></g></g>
+<g transform="translate(1330 122) scale(0.83)" style="--time:4.9s;--delay:-2.1s;--distance:280px"><g class="bead"><use href="#teardrop"/></g><g class="fall"><use href="#teardrop"/></g></g>
+<g transform="translate(1387 177) scale(1.32)" style="--time:5.4s;--delay:-2.9s;--distance:285px"><g class="bead"><use href="#teardrop"/></g><g class="fall"><use href="#teardrop"/></g></g></svg>

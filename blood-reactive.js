@@ -10,7 +10,8 @@
   const observer="IntersectionObserver" in window ? new IntersectionObserver(entries=>{
     for(const entry of entries){
       const rim=rims.get(entry.target);
-      if(rim&&entry.target!==page.firstElementChild) rim.classList.toggle("is-live",entry.isIntersecting);
+      if(entry.target.matches(".hero")) entry.target.classList.toggle("kx-blood-visible",entry.isIntersecting);
+      else if(rim) rim.classList.toggle("is-live",entry.isIntersecting);
     }
   },{rootMargin:"32px 0px",threshold:0}):null;
   function decorate(host){
@@ -24,8 +25,10 @@
     rims.set(host,rim);host.prepend(rim,wall);
     if(!host.matches(".hero")){
       host.classList.add("kx-blood-host");
-      if(observer) observer.observe(host);else rim.classList.add("is-live");
-    }
+      }
+    if(observer) observer.observe(host);
+    else if(host.matches(".hero")) host.classList.add("kx-blood-visible");
+    else rim.classList.add("is-live");
   }
   function sync(){
     for(const item of page.querySelectorAll(":scope > section, :scope > .section")) decorate(item);
@@ -107,12 +110,14 @@
   const hosts=new Map(), focus=".hero-main, .section-head";
   let frame=0;
   const ro="ResizeObserver" in window?new ResizeObserver(schedule):null;
+  const visible="IntersectionObserver" in window?new IntersectionObserver(rows=>{for(const row of rows)row.target.classList.toggle("kx-letters-visible",row.isIntersecting)},{rootMargin:"80px 0px"}):null;
   function sync(){
     for(const host of root.querySelectorAll(focus)){
       if(hosts.has(host)) continue;
       const ink=document.createElement("span");ink.className="kx-letter-blood";ink.setAttribute("aria-hidden","true");
       host.classList.add("kx-letter-host");host.append(ink);hosts.set(host,ink);
       ro?.observe(host);
+      if(visible)visible.observe(host);else host.classList.add("kx-letters-visible");
     }
     schedule();
   }
@@ -121,7 +126,7 @@
     if(document.body.dataset.palette!=="blackcherry") return;
     const rr=document.createRange();
     for(const [host,ink] of hosts){
-      if(!host.isConnected) {ro?.unobserve(host);hosts.delete(host);continue}
+      if(!host.isConnected) {ro?.unobserve(host);visible?.unobserve(host);hosts.delete(host);continue}
       const base=host.getBoundingClientRect();
       if(!base.width) continue;
       const frag=document.createDocumentFragment();
