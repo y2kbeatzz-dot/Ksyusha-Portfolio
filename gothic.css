@@ -514,3 +514,31 @@ body[data-look=angels] #kxChapelOpen{display:inline-flex;gap:.45rem;align-items:
  .kx-angel-gallery-grid article :is(h3,p,details){grid-column:2}
  .kx-angel-gallery-grid h3{margin:0}
 }
+
+/* The Bible opens as its own focused reader so the chapel scene stays uncluttered. */
+#kxBibleOpen,#kxBibleReader button,#kxBibleReader select{min-height:44px;border:1px solid #9a7954;border-radius:8px;padding:7px 12px;background:#f5ead5;color:#382b27;font:650 .84rem system-ui}
+#kxBibleOpen{background:#e8c887;color:#251f2c}
+.kx-chapel-actions{display:flex;flex-wrap:wrap;gap:9px}
+#kxBibleReader{width:min(690px,calc(100vw - 22px));max-height:calc(100dvh - 22px);padding:0;margin:auto;color:#3b3029;background:#fff6e4;border:1px solid #91704e;border-radius:16px;box-shadow:0 20px 80px #0c0b13a0;overflow:auto}
+#kxBibleReader[open]{display:flex;flex-direction:column}
+#kxBibleReader::backdrop{background:#0a0c1ad4}
+#kxBibleReader .kx-bible-bar{position:static;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 17px;border-bottom:1px solid #cbb393;color:inherit;background:#f4e8ce}
+#kxBibleTitle{font:600 clamp(25px,5vw,38px)/1.1 Georgia,serif;margin:.18em 0}
+#kxBibleReader .kx-bible-kicker{font:700 .62rem/1.45 ui-monospace,monospace;letter-spacing:.11em;color:#745022;margin:0}
+.kx-bible-controls{padding:10px 17px 0}
+.kx-bible-fields{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.kx-bible-fields label{display:grid;min-width:0;gap:3px;font:650 .74rem system-ui}
+.kx-bible-fields select{min-width:0;width:100%}
+.kx-bible-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#kxBibleReader button:disabled,#kxBibleReader select:disabled{opacity:.48;cursor:default}
+#kxBiblePlay:not(:disabled){background:#dcb563;color:#261e28}
+#kxBibleStatus{min-height:1em;font-size:.75rem;margin:5px 0}
+#kxBiblePage{min-height:32dvh;max-height:55dvh;overflow:auto;overscroll-behavior:contain;margin:0;padding:10px 17px 17px;border-block:1px solid #e0cfb4}
+#kxBibleHeading{font:600 1.5rem/1.18 Georgia,serif;margin:.25rem 0 .65rem}
+#kxBibleVerses p{font:1rem/1.53 Georgia,serif;margin:0 -.25rem .25rem;padding:.2rem .25rem;border-radius:4px}
+#kxBibleVerses sup{color:#80521d;font:700 .73rem system-ui;margin-right:.22rem}
+#kxBibleVerses [data-speaking]{background:#ead196;color:#2f2517}
+.kx-bible-credit{font:.71rem/1.5 system-ui;padding:9px 17px 12px}
+.kx-bible-credit a{color:#70471f;text-decoration:underline}
+#kxBibleReader :focus-visible{outline:2px solid #775119;outline-offset:2px}
+@media(max-height:615px){#kxBiblePage{min-height:18dvh;max-height:43dvh}}
