@@ -285,7 +285,7 @@ if(wallpaperParam.searchParams.get("wallpaper")==="chaos"){
   mode.value="featured";q("wallAudio").value="muted";wallpaperParam.searchParams.delete("wallpaper");
   try{history.replaceState(history.state,"",wallpaperParam)}catch{}
 }
-const wallpaperToggle=document.createElement("button");wallpaperToggle.id="wallPlaybackToggle";wallpaperToggle.type="button";wallpaperToggle.hidden=true;document.body.append(wallpaperToggle);
+const wallpaperToggle=document.createElement("button");wallpaperToggle.id="wallPlaybackToggle";wallpaperToggle.type="button";wallpaperToggle.hidden=true;(document.getElementById("kxHeroTools")||document.body).append(wallpaperToggle);
 wallpaperToggle.onclick=()=>{
  if(!featuredMode()||!featuredApproved){askFlashConsent();return}
  if(featuredMode()&&featuredBlocked){resumeFeatured.click();return}

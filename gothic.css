@@ -293,3 +293,59 @@ body:not(.dark) #hidden-ritual #kxRitualOpen .kx-ritual-footer-icon{filter:brigh
 #hidden-ritual #kxRitualOpen:hover{border-color:var(--accent)}
 #hidden-ritual #kxRitualOpen:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(max-width:760px){footer#hidden-ritual{padding-bottom:104px}.kx-ghost-press .kx-ghost-cut{font-size:clamp(15px,5.1vw,26px);right:8%;opacity:.41}}
+
+/* Quiet controls, readable metal lettering, and the hidden second chapter. */
+@font-face{font-family:"Metal Mania";src:url("assets/metal-mania.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+body[data-palette] #home .hero-main h1,body[data-palette] .section-head h2,#kxRitual #kxRitualTitle,#after-hours h2{
+ font-family:"Metal Mania","Baskerville",Georgia,serif;font-weight:400;letter-spacing:.018em;line-height:1.02;
+}
+body[data-palette] #home .hero-main h1{font-size:clamp(3.5rem,8.7vw,8.5rem);margin-bottom:.05em}
+body[data-palette] #home .hero-main h1::after{content:none}
+body[data-palette] .section-head h2{font-size:clamp(2.3rem,5.8vw,5rem)}
+#home .cyrillic,#home .lead{text-shadow:none}
+#home .hero-main .gothic-edition{letter-spacing:.14em}
+#home .hero-main .kx-zine-seal-line,#home>.gothic-counterseal,#home>.stroke,#home>.gothic-crest,#home>.kx-ghost-press .kx-ghost-echo{display:none}
+#home>.kx-ghost-press{--press-opacity:.11}
+#home>.kx-ghost-press .kx-ghost-cut{opacity:.24}
+#home .actions{align-items:center;gap:12px;margin-bottom:0}
+#home .kx-github-link{font-size:.86rem;padding:12px 5px;color:var(--ink);text-decoration:underline;text-underline-offset:.22em}
+#kxHeroMore{margin-top:8px;width:min(100%,430px)}
+#kxHeroMore summary{width:fit-content;min-height:44px;padding:13px 3px;font-size:.81rem;color:var(--ink);cursor:pointer}
+#kxHeroTools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;border-inline-start:1px solid var(--line);background:color-mix(in srgb,var(--paper) 92%,transparent);border-radius:0 8px 8px 0}
+#kxHeroTools .pill,#kxHeroTools #wallPlaybackToggle,#kxHeroTools #kxShareDock button{min-height:44px;padding:8px 11px;font-size:.76rem;box-shadow:none}
+#kxHeroTools #wallPlaybackToggle,#kxHeroTools #kxShareDock{position:static!important;inset:auto!important;margin:0}
+#kxHeroTools #kxShareDock{max-width:100%;display:flex;align-items:flex-start;flex-direction:column-reverse}
+#kxHeroTools #kxSharePanel,body:has(#musicIsland[open]) #kxHeroTools #kxShareDock #kxSharePanel{position:static;width:auto;justify-content:flex-start;padding:3px;box-shadow:none;border:0}
+#kxHeroMore .kx-hero-visitors{margin-block:.6rem 0}
+#kxHeroMore #kxPublicViews{padding:6px 10px;max-width:100%;box-shadow:none}
+#kxHeroCharacter{right:7%;width:min(37vw,470px);aspect-ratio:1;isolation:isolate}
+#kxHeroCharacter::before{content:"";position:absolute;z-index:-1;inset:6% 4%;border:1px solid color-mix(in srgb,var(--accent) 33%,transparent);border-radius:48% 48% 10% 10%;background:radial-gradient(ellipse,color-mix(in srgb,var(--accent) 19%,transparent),transparent 68%);pointer-events:none}
+#kxHeroCharacter .kx-character-fallback{filter:contrast(1.06) drop-shadow(0 9px 13px #08020574);object-position:center bottom;aspect-ratio:initial}
+#kxHeroCharacter .kx-character{height:100%;overflow:hidden}
+body:not(.dark) #kxHeroCharacter .kx-character-fallback{filter:contrast(1.07) drop-shadow(0 8px 11px #54102250)}
+#after-hours[hidden]{display:none!important}
+#after-hours{max-width:1260px;margin:32px auto 16px;padding:clamp(24px,6vw,72px);display:flex;align-items:center;justify-content:space-between;gap:22px;scroll-margin-top:78px;border:1px solid #9b3a57;color:var(--ink);background:radial-gradient(ellipse at 96% 40%,#92294636,transparent 55%),var(--paper)}
+#after-hours h2{font-size:clamp(40px,7vw,90px);margin:.12em 0 .2em}
+#after-hours blockquote{border-inline-start:2px solid var(--accent);padding-inline-start:15px;margin:1rem 0;font:italic 1.24rem/1.5 Georgia,serif}
+#after-hours img{width:clamp(46px,16vw,120px);height:auto}
+#after-hours .kx-after-signature{font:650 .7rem/1.3 ui-monospace,monospace;letter-spacing:.13em;color:var(--muted)}
+body[data-palette][data-after-hours]{--accent:#95183a}
+body.dark[data-palette][data-after-hours]{--accent:#ff668c}
+body[data-after-hours] #home{background:radial-gradient(ellipse at 63% 46%,#b32b5940,transparent 66%)}
+body[data-after-hours] #kxHeroCharacter::before{background:radial-gradient(ellipse,#ad24465a,transparent 72%);border-color:var(--accent)}
+body[data-after-hours] #home .hero-main h1{color:var(--accent)}
+#kxRitualEnter{margin-inline:auto}
+@media(max-width:760px){
+ body[data-palette] #home .hero-main h1{font-size:clamp(2.6rem,12.5vw,5rem)}
+ #kxHeroCharacter{right:auto;width:min(66vw,260px);margin:4px auto 28px}
+ #home .hero-bottom{display:none}
+ #home>.kx-ghost-press .kx-ghost-main{opacity:.08}
+ #after-hours{margin-inline:12px}
+}
+#kxHeroCharacter .kx-character-fallback{mask-image:linear-gradient(#000 0 86%,transparent 100%);-webkit-mask-image:linear-gradient(#000 0 86%,transparent 100%)}
+@media(max-width:760px){
+ body[data-palette] #home .hero-main{padding-block:.85rem 0}
+ #home .hero-main .gothic-edition{margin-bottom:.6rem}
+ #home .lead{font-size:clamp(1.25rem,5.6vw,1.6rem)}
+ #home .hero-main .roles{margin-block:.75rem 1.1rem}
+}
