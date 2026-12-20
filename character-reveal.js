@@ -393,7 +393,7 @@ const measureEdge = (context, image) => {
 
 
 const outline="M0 286 C18 267 48 239 65 216 C82 194 88 166 91 131 C86 100 93 66 116 44 C134 26 154 18 176 15 L177 11 Q183 8 191 11 L194 16 C232 13 264 30 282 56 C297 78 301 108 289 129 L285 111 L280 130 L272 121 L270 133 L277 142 L284 150 L276 161 L272 176 L264 185 L262 197 Q259 208 245 206 L222 200 L220 214 C245 227 258 249 263 277 C271 309 266 345 255 367 L252 369 C258 330 251 299 242 279 L232 253 C242 285 235 329 228 344 L218 353 L219 378 L208 400 L0 400 Z",src=window.KX_HD_CHARACTER||"data:image/webp;base64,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";
-function mount(container,options,onReady){let didDraw=false;const canvas=document.createElement("canvas");canvas.className="kx-original-halftone";canvas.setAttribute("aria-hidden","true");container.append(canvas);
+function mount(container,options,onReady){let didDraw=false;const canvas=document.createElement("canvas");canvas.className="kx-original-halftone";canvas.setAttribute("aria-hidden","true");canvas.dataset.renderer="webgl";container.append(canvas);
 const containerRef={current:container},canvasRef={current:canvas},wakeRef={current:null};
 const settingsRef={current:{fit:"contain",mode:0,shape:0,cellSize:options.dots,angle:45,dotScale:1,inkColor:options.inkColor,accentColor:options.inkColor,paperColor:options.paperColor,contrast:1.1,brightness:0,invert:false,roughness:0,misregistration:0,revealRadius:options.radius,softness:.6,linger:1.2,reverse:false,wander:false,clickBurst:true,intro:true}};
 const init=()=>{    const container = containerRef.current;
@@ -817,7 +817,7 @@ function mountStillDots(container,initial,onReady){
  const sample=document.createElement("canvas"),layer=document.createElement("canvas");
  const ctx=canvas.getContext("2d"),sc=sample.getContext("2d",{willReadFrequently:true}),lc=layer.getContext("2d");
  if(!image||!ctx||!sc||!lc)return null;
- canvas.className="kx-original-halftone";canvas.setAttribute("aria-hidden","true");container.append(canvas);
+ canvas.className="kx-original-halftone";canvas.dataset.renderer="fallback";canvas.setAttribute("aria-hidden","true");container.append(canvas);
  let opts=initial,preview=null,dim=null,dead=false,ready=false,raf=0,hold=0;
  function render(){
   raf=0;if(dead||!dim)return;
@@ -863,21 +863,18 @@ function mountStillDots(container,initial,onReady){
  return {update(next){opts=next;dots()},destroy(){dead=true;ro.disconnect();cancelAnimationFrame(raf);clearTimeout(hold);image.removeEventListener("load",dots);container.removeEventListener("pointerdown",point);container.removeEventListener("pointermove",point);container.removeEventListener("pointerleave",pointerOut);container.removeEventListener("pointercancel",leave);canvas.remove()}};
 }
 let cfg={mode:"halftone",dots:6,radius:160};const key="kx-character-reveal-v1";try{Object.assign(cfg,JSON.parse(localStorage.getItem(key)||"{}"))}catch{}
-const reduce=matchMedia("(prefers-reduced-motion: reduce)");let instance=null,timer=0,failed=false;
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");let instance=null,failed=false;
 function opts(){const style=getComputedStyle(document.body),color=style.getPropertyValue("--accent").trim()||"#00a878",paper=style.getPropertyValue("--paper").trim()||"#e7eee5";return {dots:Math.max(3,Math.min(12,+cfg.dots||6)),radius:Math.max(60,Math.min(240,+cfg.radius||160)),inkColor:color,paperColor:paper}}
-function reset(){clearTimeout(timer);instance?.destroy();instance=null;holder.classList.remove("kx-rendered")}
+function reset(){instance?.destroy();instance=null;holder.classList.remove("kx-rendered")}
 function sync(){
  if(cfg.mode!=="halftone"||reduce.matches||host.hidden){reset();failed=false;return}
  if(instance){instance.update(opts());return}
  if(failed)return;
- const ready=()=>{clearTimeout(timer);holder.classList.add("kx-rendered")};
+ const ready=()=>holder.classList.add("kx-rendered");
  const light=()=>mountStillDots(holder,opts(),ready);
  try{
-  const mobile=matchMedia("(pointer: coarse)").matches;
-  instance=mobile?light():mount(holder,opts(),ready);
-  if(!instance&&!mobile)instance=light();
-  if(!instance){failed=true;return}
-  timer=setTimeout(()=>{if(!holder.classList.contains("kx-rendered")){reset();instance=light();if(!instance)failed=true}},2400)
+  instance=mount(holder,opts(),ready)||light();
+  if(!instance)failed=true
  }catch{reset();try{instance=light()}catch{failed=true}}
 }
 
