@@ -371,3 +371,49 @@ body[data-after-hours] #home .hero-main h1[data-kx-effect="thorn"],body[data-aft
 [data-palette=blackcherry] #skills>.kx-ghost-press i{background-image:url("assets/sigil-cross.svg");bottom:12%;right:6%;transform:rotate(12deg)}
 [data-palette=blackcherry] #security>.kx-ghost-press i{background-image:url("assets/sigil-pentagram.svg");bottom:7%;right:15%;transform:none}
 body[data-palette=blackcherry]:not(.dark) .kx-ghost-press i{opacity:.40;filter:brightness(.7)}
+
+/* On phones the Socials control and the open list have their own space in the hero. */
+#kxMobileSocials:empty{display:none}
+@media(max-width:899px){
+ #kxMobileSocials{width:min(100%,430px);margin-block:10px 0}
+ #kxMobileSocials #kxBubbleRoot .bubble-menu.fixed{
+  position:static;inset:auto;z-index:auto;width:fit-content;max-width:100%;padding:0;margin:0
+ }
+ #kxMobileSocials #kxBubbleRoot .menu-btn{min-height:44px;height:44px;padding-inline:14px;gap:9px;transform:none}
+ #kxMobileSocials #kxBubbleRoot .bubble-menu-items.fixed{
+  position:static;inset:auto;z-index:auto;max-height:none;min-height:0;width:100%;height:auto;
+  padding:8px 0 0;overflow:visible;background:none;box-shadow:none;backdrop-filter:none
+ }
+ #kxMobileSocials #kxBubbleRoot .pill-list{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:0;padding:0;width:100%;max-width:none
+ }
+ #kxMobileSocials #kxBubbleRoot .pill-col{width:auto;max-width:none;margin:0!important}
+ #kxMobileSocials #kxBubbleRoot .pill-link{min-height:44px;padding:5px 11px;font-size:14px}
+ #kxMobileSocials #kxBubbleRoot .pill-label{justify-content:flex-start;min-width:0;width:100%}
+ #kxMobileSocials #kxBubbleRoot .kx-social-warp-wrap{width:auto;flex:1;min-width:0;height:34px}
+ #kxMobileSocials #kxBubbleRoot .kx-social-arrow{margin-inline-start:auto}
+}
+@media(min-width:530px) and (max-width:899px){
+ #kxMobileSocials #kxBubbleRoot .pill-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Appearance preference: Classic hides the themed layer, not portfolio content. */
+.kx-look-control{padding-block:9px!important}
+.kx-look-control strong,.kx-look-control small{display:block}
+.kx-look-control small{margin-top:4px;font-size:.77rem;line-height:1.35}
+.kx-look-control input{flex:none;width:22px;height:22px}
+body[data-look=classic] :is(.gothic-edition,.gothic-crest,.gothic-counterseal,.kx-zine-seal-line,.kx-ghost-press,.kx-ghost-readable,.kx-ghost-source,.kx-blood-wall,.kx-blood-rim,.kx-blood-splash,.blood-art,#after-hours,#nitrousGallery,#wallPlaybackToggle),
+body[data-look=classic] #hidden-ritual #kxRitualOpen{display:none!important}
+body[data-look=classic] #home{background:var(--paper)}
+body[data-look=classic] #kxHeroCharacter::before{border-color:var(--line);background:radial-gradient(ellipse,color-mix(in srgb,var(--accent) 15%,transparent),transparent 70%)}
+body[data-look=classic] #home>.stroke{display:block}
+body[data-look=classic] :is(#home .hero-main h1,.section-head h2,.hero .cyrillic,[data-kx-effect="thorn"]),
+body[data-look=classic] #home .hero-main [data-kx-effect="thorn"],
+body[data-look=classic] #home .hero-main h1[data-kx-effect="thorn"]>span,
+body[data-look=classic][data-thorn-headings] .section-head h2:not([data-kx-effect]){
+ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:800;line-height:1.06;letter-spacing:-.045em
+}
+body[data-look=classic] #home .hero-main h1{color:var(--ink)}
+body[data-look=classic] #home .hero-main [data-kx-effect="thorn"]{color:var(--ink)}
+body[data-look=classic] #home .hero-main h1[data-kx-effect="thorn"]>span{color:var(--ink)}
+body[data-look=classic] .kx-v2-options button[data-mode="thorn"]{font-family:inherit}

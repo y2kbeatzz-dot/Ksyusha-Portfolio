@@ -21,13 +21,15 @@
  }
  function visit(){title.focus({preventScroll:true});chapter.scrollIntoView({block:"start",behavior:"instant"})}
  open.addEventListener("click",()=>{
+  if(document.body.dataset.look==="classic")return;
   if(unsealed){visit();return}
   if(dialog.open)return;
   reset("The seal is closed.");dialog.showModal();close.focus()
  });
+ document.addEventListener("kx-look-change",()=>{if(document.body.dataset.look==="classic"&&dialog.open){jump=false;dialog.close()}});
  close.addEventListener("click",()=>dialog.close());
  dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
- dialog.addEventListener("close",()=>{if(jump){jump=false;visit()}else open.focus()});
+ dialog.addEventListener("close",()=>{if(jump){jump=false;visit()}else if(document.body.dataset.look!=="classic")open.focus()});
  enter.addEventListener("click",()=>{jump=true;dialog.close()});
  end.addEventListener("click",()=>{setUnsealed(false);open.focus()});
  for(const button of choices)button.addEventListener("click",()=>{
