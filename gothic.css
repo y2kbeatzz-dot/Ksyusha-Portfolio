@@ -177,3 +177,35 @@ body[data-palette=blackcherry]:is([data-background=gradient],[data-background=au
  [data-palette=blackcherry] .kx-zine-quote{width:100%;margin-bottom:20px}
  [data-palette=blackcherry] .hero h1[aria-label]::after{transform:translate(2px,-3px) scaleY(1.12)}
 }
+
+/* Ghost Press: static typography screened into the artwork, not quote cards. */
+.kx-ghost-press,.kx-ghost-source{display:none}
+[data-palette=blackcherry] .kx-ghost-source{display:inline-block;color:var(--muted);font-size:.63rem;letter-spacing:0;text-decoration:underline;text-underline-offset:.18em;margin-inline-start:.4rem}
+[data-palette=blackcherry] .kx-ghost-press{display:block;position:absolute;inset:0;z-index:-1;overflow:hidden;contain:paint;isolation:isolate;pointer-events:none;color:#ff6c7c;--press-edge:3%;--press-upper:12%;--press-low:65%;--press-angle:-10deg;--press-opacity:.21;--press-anchor:right}
+[data-palette=blackcherry]:not(.dark) .kx-ghost-press{color:#821128;--press-opacity:.235}
+.kx-ghost-press span,.kx-ghost-press i{position:absolute;white-space:nowrap;user-select:none}
+.kx-ghost-press :is(.kx-ghost-main,.kx-ghost-echo){right:var(--press-edge);top:var(--press-upper);font:950 clamp(83px,18vw,260px)/.78 Impact,"Arial Narrow",sans-serif;letter-spacing:-.09em;text-transform:uppercase;transform:rotate(var(--press-angle)) scaleX(.64);transform-origin:var(--press-anchor) center;opacity:var(--press-opacity)}
+.kx-ghost-press .kx-ghost-main{mask-image:linear-gradient(160deg,#000 4%,#000b 38%,#000 54%,transparent 99%);-webkit-mask-image:linear-gradient(160deg,#000 4%,#000b 38%,#000 54%,transparent 99%)}
+.kx-ghost-press .kx-ghost-echo{top:calc(var(--press-upper) + 6%);right:calc(var(--press-edge) + 4%);color:transparent;-webkit-text-stroke:1.5px currentColor;-webkit-text-stroke-color:#e26c72;opacity:.26;transform:rotate(calc(var(--press-angle) * .68)) scaleX(.73) scaleY(1.13)}
+.kx-ghost-press .kx-ghost-sub{left:4%;bottom:9%;transform:rotate(6deg);font:italic 700 clamp(33px,8vw,110px)/.95 "Baskerville",Georgia,serif;letter-spacing:-.065em;opacity:.17}
+.kx-ghost-press .kx-ghost-number{right:4%;bottom:5%;font:700 clamp(10px,1.35vw,19px)/1 ui-monospace,monospace;letter-spacing:.28em;opacity:.33}
+.kx-ghost-press .kx-ghost-excerpt{right:4%;top:var(--press-low);font:italic 720 clamp(22px,5.2vw,74px)/.94 "Baskerville",Georgia,serif;letter-spacing:-.045em;transform:rotate(-7deg);opacity:.31;max-width:79%;white-space:normal;text-align:right;text-wrap:balance}
+.kx-ghost-press i{right:2vw;bottom:4%;width:clamp(110px,28vw,330px);aspect-ratio:3;background:url("assets/chapel-seals.svg") 50% 50%/100% 100% no-repeat;opacity:.12;transform:rotate(-12deg)}
+#home>.kx-ghost-press{--press-edge:4%;--press-upper:18%;--press-angle:-11deg;--press-opacity:.22}
+#about>.kx-ghost-press{--press-upper:9%;--press-low:54%;--press-edge:3%;--press-angle:-9deg}
+#work>.kx-ghost-press{--press-upper:19%;--press-low:47%;--press-edge:0%;--press-angle:8deg;--press-anchor:left}
+#work>.kx-ghost-press :is(.kx-ghost-main,.kx-ghost-echo){right:auto;left:0}
+#work>.kx-ghost-press .kx-ghost-echo{left:3%}
+#work>.kx-ghost-press .kx-ghost-excerpt{right:5%;transform:rotate(10deg)}
+#skills>.kx-ghost-press{--press-upper:5%;--press-low:59%;--press-edge:4%;--press-angle:-12deg}
+#security>.kx-ghost-press{--press-upper:15%;--press-low:53%;--press-edge:2%;--press-angle:6deg}
+#security>.kx-ghost-press .kx-ghost-excerpt{top:auto;bottom:12%;left:5%;right:auto;text-align:left;transform:rotate(-6deg)}
+@media(max-width:760px){
+ [data-palette=blackcherry] .kx-ghost-press{--press-opacity:.19}
+ .kx-ghost-press :is(.kx-ghost-main,.kx-ghost-echo){font-size:clamp(60px,23vw,150px)}
+ .kx-ghost-press .kx-ghost-sub{left:4%;bottom:14%;font-size:clamp(34px,12vw,66px)}
+ .kx-ghost-press .kx-ghost-excerpt{font-size:clamp(22px,7vw,39px);right:7%;max-width:84%;opacity:.27}
+ #home>.kx-ghost-press{--press-upper:46%;--press-edge:7%}
+ #about>.kx-ghost-press{--press-upper:14%;--press-low:57%}
+ #work>.kx-ghost-press{--press-upper:27%;--press-low:47%}
+}
