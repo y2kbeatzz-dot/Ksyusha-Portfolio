@@ -417,3 +417,50 @@ body[data-look=classic] #home .hero-main h1{color:var(--ink)}
 body[data-look=classic] #home .hero-main [data-kx-effect="thorn"]{color:var(--ink)}
 body[data-look=classic] #home .hero-main h1[data-kx-effect="thorn"]>span{color:var(--ink)}
 body[data-look=classic] .kx-v2-options button[data-mode="thorn"]{font-family:inherit}
+
+/* Biblical Angels: hand-drawn six-winged line art, parchment, and midnight indigo. */
+.kx-angel-kicker,.kx-angel-verse{display:none}
+body[data-look=angels] :is(#kxRitualOpen,#after-hours,#nitrousGallery,#wallPlaybackToggle,.kx-ghost-source,.blood-art,.kx-blood-wall,.kx-blood-rim,.kx-blood-splash){display:none!important}
+body[data-look=angels]{--angel-aura:#d6aa502d;--angel-haze:#fff8df;--angel-rule:#a3814578}
+body[data-look=angels].dark{--angel-aura:#c69a4929;--angel-haze:#272541;--angel-rule:#dfb76a67}
+body[data-look=angels] header{
+ background:var(--paper);border-bottom:1px solid var(--angel-rule)
+}
+body[data-look=angels] .brand::before{content:"";width:20px;height:20px;display:inline-block;margin-right:8px;background:url("assets/angel-icon.svg") center/contain no-repeat;vertical-align:middle}
+body[data-look=angels] #home{
+ border-inline:1px solid var(--angel-rule);
+ background:radial-gradient(ellipse at 75% 45%,var(--angel-aura) 0,transparent 56%),linear-gradient(130deg,var(--paper) 15%,var(--angel-haze) 75%,var(--paper))
+}
+body[data-look=angels] #home>.stroke{display:none}
+body[data-look=angels] #home .hero-meta,body[data-look=angels] #home .hero-bottom{border-block:1px solid var(--angel-rule);padding-block:.7rem}
+body[data-look=angels] #home .hero-main :is(h1,.cyrillic,.lead),body[data-look=angels] .section-head h2,body[data-look=angels] #home .hero-main h1>span{
+ font-family:"Baskerville","Palatino Linotype","Book Antiqua",Georgia,serif!important;font-weight:600;line-height:1.05;letter-spacing:-.045em!important;color:var(--ink)!important;
+ -webkit-text-fill-color:currentColor!important;filter:none;animation:none;transform:none;text-shadow:none
+}
+body[data-look=angels] #home .hero-main .cyrillic{font-style:italic;color:var(--muted)!important}
+body[data-look=angels] #home .hero-main h1>span:last-child,body[data-look=angels] .section-head h2 span{color:var(--accent)!important}
+body[data-look=angels] .kx-angel-kicker{display:flex;align-items:center;gap:.6rem;margin:0 0 1.35rem;color:var(--accent);font:700 .66rem/1.4 ui-monospace,monospace;letter-spacing:.14em}
+body[data-look=angels] .kx-angel-kicker span{font-size:1.2rem}
+body[data-look=angels] .kx-angel-verse{display:block;margin:1rem 0 1.15rem;padding:.2rem 0 .2rem 12px;border-inline-start:1px solid var(--accent);max-width:100%}
+body[data-look=angels] .kx-angel-verse blockquote{margin:0 0 .22rem;color:var(--ink);font:italic clamp(.92rem,1.6vw,1.21rem)/1.37 Georgia,serif}
+body[data-look=angels] .kx-angel-verse figcaption{font:700 .63rem/1.45 ui-monospace,monospace;letter-spacing:.13em;color:var(--accent)}
+body[data-look=angels] .kx-angel-verse a{text-decoration:underline;text-underline-offset:.2em}
+body[data-look=angels] #kxHeroCharacter::before{inset:-18%;border:0;border-radius:0;background:url("assets/angel-seraph.svg") center/contain no-repeat;opacity:.91}
+body[data-look=angels] #kxHeroCharacter .kx-character{mask-image:linear-gradient(#000 0 88%,transparent);-webkit-mask-image:linear-gradient(#000 0 88%,transparent)}
+body[data-look=angels] .section{position:relative;isolation:isolate;border-top:1px solid var(--angel-rule)}
+body[data-look=angels] .section::before{content:"";position:absolute;z-index:-1;pointer-events:none;top:22px;right:6%;width:clamp(58px,13vw,200px);aspect-ratio:1;background:url("assets/angel-wheels.svg") center/contain no-repeat;opacity:.28}
+body[data-look=angels] :is(#about,#security)::before{background-image:url("assets/angel-icon.svg")}
+body[data-look=angels] .pill.primary{background:var(--accent);color:var(--paper);border-color:transparent}
+body[data-look=angels] #hidden-ritual{border-top:1px solid var(--angel-rule)}
+.kx-look-control select{max-width:52%;min-width:112px}
+@media(max-width:760px){
+ body[data-look=angels] .kx-angel-kicker{margin-bottom:.75rem}
+ body[data-look=angels] #home .hero-main{padding-block:16px 6px}
+ body[data-look=angels] #home .lead{font-size:clamp(1.24rem,5.8vw,1.8rem)}
+ body[data-look=angels] #kxHeroCharacter{margin-top:17px;margin-bottom:43px}
+ body[data-look=angels] #kxHeroCharacter::before{inset:-11%}
+ body[data-look=angels] .section::before{opacity:.19}
+}
+body[data-look=angels] .appearance-panel :is(.swatches,label:has([data-setting="custom"]),label:has([data-setting="accent"]),label:has([data-setting="rgb"]),label:has([data-setting="speed"])){display:none!important}
+body[data-look=angels] #menu{color:var(--ink)!important;background:var(--paper)!important;border-color:var(--angel-rule)}
+body[data-look=angels] #menu .bars i{background:currentColor!important}
