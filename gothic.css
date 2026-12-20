@@ -278,3 +278,18 @@ body[data-palette=blackcherry]:is([data-background=gradient],[data-background=au
 #kxFlashCancel{border-color:var(--accent)}
 .kx-flash-actions button:hover{border-color:var(--accent)}
 .kx-flash-actions button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Small censored cutouts, independent of the readable excerpt lines. */
+.kx-ghost-press .kx-ghost-cut{right:7%;top:calc(var(--press-upper) + 27%);font:900 clamp(17px,3.9vw,56px)/.84 Impact,"Arial Narrow",sans-serif;letter-spacing:.075em;transform:rotate(-6deg) scaleX(.81);transform-origin:right center;color:#f46473;opacity:.47;text-shadow:2px 3px #64091f}
+.kx-ghost-press .kx-ghost-cut[data-print="pale"]{color:#eadad2;opacity:.46;text-shadow:2px 1px #621629}
+[data-palette=blackcherry]:not(.dark) .kx-ghost-press .kx-ghost-cut{color:#8a2032;text-shadow:1px 1px #b7606760}
+[data-palette=blackcherry].kx-video-wallpaper .kx-ghost-press .kx-ghost-cut{opacity:.52}
+#work>.kx-ghost-press .kx-ghost-cut{right:auto;left:9%;top:calc(var(--press-upper) + 24%);transform:rotate(7deg) scaleX(.82);transform-origin:left center}
+#security>.kx-ghost-press .kx-ghost-cut{top:35%;right:14%;font-family:"Baskerville",Georgia,serif;font-style:italic}
+footer#hidden-ritual{flex-wrap:wrap;scroll-margin-top:30px;padding-bottom:max(42px,env(safe-area-inset-bottom,0px))}
+#hidden-ritual #kxRitualOpen{display:inline-flex;align-items:center;gap:9px;width:auto;height:auto;min-height:44px;flex:0 0 auto;padding:8px 12px 8px 8px;border:1px solid var(--line);border-radius:5px 11px 5px 11px;background:var(--paper);color:var(--ink);font:650 .75rem/1.2 system-ui;letter-spacing:.045em;cursor:pointer}
+#hidden-ritual #kxRitualOpen .kx-ritual-footer-icon{display:block;flex:none;width:24px;height:29px;background:url("assets/needle-seal.svg") center/contain no-repeat;filter:drop-shadow(0 0 3px #93283b)}
+body:not(.dark) #hidden-ritual #kxRitualOpen .kx-ritual-footer-icon{filter:brightness(.44)}
+#hidden-ritual #kxRitualOpen:hover{border-color:var(--accent)}
+#hidden-ritual #kxRitualOpen:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:760px){footer#hidden-ritual{padding-bottom:104px}.kx-ghost-press .kx-ghost-cut{font-size:clamp(15px,5.1vw,26px);right:8%;opacity:.41}}
