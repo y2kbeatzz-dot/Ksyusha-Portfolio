@@ -35,3 +35,10 @@ body[data-palette=blackcherry].dark{--bg:#100b12;--ink:#f8edf3;--muted:#c9b6c3;-
 [data-palette=blackcherry] .gothic-edition{display:flex;align-items:center;gap:10px}
 [data-palette=blackcherry] .gothic-edition img{flex:none}
 [data-palette=blackcherry] .hero h1:not(.kx-v2-effect):not([data-kx-effect]),[data-palette=blackcherry] .hero h1[data-kx-effect=original]{color:var(--ink);text-shadow:0 3px 22px color-mix(in srgb,var(--accent) 22%,transparent)}
+
+[data-palette=blackcherry] .hero .stroke{display:none}
+[data-palette=blackcherry] .kx-v2-effect[style*="--kx-hue: #00a878"]{--kx-hue:var(--accent)!important}
+[data-palette=blackcherry] #menu{color:var(--ink)!important}
+[data-palette=blackcherry] #menu .bars i{background:currentColor}
+[data-palette=blackcherry] .hero button.pill{background:var(--paper);color:var(--ink)}
+[data-palette=blackcherry] .hero button.pill:hover{background:var(--panel)}
