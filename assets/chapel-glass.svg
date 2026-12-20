@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 280">
+ <defs><g id="petal"><path d="M112 18q39 52 0 92-39-40 0-92Z" fill="#c69a47"/><path d="M112 33q13 31 0 65-13-34 0-65Z" fill="#f5d582"/></g></defs>
+ <path d="M11 268V103Q11 44 112 9q101 35 101 94v165Z" fill="#223e61" stroke="#c6a572" stroke-width="5"/>
+ <path d="M22 258V106q0-52 90-85 90 33 90 85v152Z" fill="none" stroke="#e9c98e" stroke-width="2"/>
+ <path d="M23 205l89-95 89 95-89 52Z" fill="#60547f" stroke="#bfa477" stroke-width="1.8"/>
+ <path d="M24 233l88-54 88 54-88 21Z" fill="#2a6d6d" stroke="#d5af73" stroke-width="1.5"/>
+ <circle cx="112" cy="119" r="70" fill="#2e5069" stroke="#d1af73" stroke-width="2"/>
+ <g stroke="#5c452c" stroke-width="1.4" opacity=".9"><use href="#petal" transform="translate(0 38) scale(1 .7)"/><use href="#petal" transform="rotate(60 112 119) translate(0 38) scale(1 .7)"/><use href="#petal" transform="rotate(120 112 119) translate(0 38) scale(1 .7)"/><use href="#petal" transform="rotate(180 112 119) translate(0 38) scale(1 .7)"/><use href="#petal" transform="rotate(240 112 119) translate(0 38) scale(1 .7)"/><use href="#petal" transform="rotate(300 112 119) translate(0 38) scale(1 .7)"/></g>
+ <circle cx="112" cy="119" r="19" fill="#f4d393" stroke="#785a39" stroke-width="2"/>
+ <path d="M98 119Q112 106 126 119Q112 132 98 119Z" fill="#585880"/><circle cx="112" cy="119" r="3" fill="#e9ca85"/>
+</svg>
