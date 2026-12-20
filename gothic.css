@@ -90,3 +90,21 @@ html.kx-calico-drawn body[data-palette=blackcherry]>.kx-blood-cursor-trace{displ
  [data-palette=blackcherry] .kx-blood-rim.is-live{background-image:url("assets/blood-ink-still.svg")}
  [data-palette=blackcherry] .hero>.kx-blood-rim,[data-palette=blackcherry] .kx-blood-splash{display:none!important}
 }
+
+/* The social drawer retains its animated pill layout but uses the current theme. */
+body[data-palette=blackcherry] #kxBubbleRoot .bubble-menu-items.fixed{background:rgb(12 5 9 / .86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+body[data-palette=blackcherry] #kxBubbleRoot .bubble-menu-items .pill-link{color:#fff0e8;background:radial-gradient(ellipse at 37% 4%,#62313c 0%,transparent 65%),linear-gradient(150deg,#331019,#14070c 66%,#22080d);border:1px solid #a4595d;box-shadow:inset 0 1px 2px #e79b8c85,inset 0 -2px 12px #100107,0 12px 25px #0008}
+body[data-palette=blackcherry] #kxBubbleRoot .bubble-menu-items .pill-link:hover{color:#fff8f3;background:radial-gradient(ellipse at 35% 4%,#8b3747,transparent 68%),linear-gradient(150deg,#420f1a,#200710 65%,#490c17);box-shadow:inset 0 1px 2px #ffae9985,0 0 22px #b1244244,0 12px 25px #0008}
+body[data-palette=blackcherry] #kxBubbleRoot .bubble-menu .menu-btn:hover{box-shadow:inset 0 1px 2px #ecc6bc55,0 0 22px #c7375655}
+.kx-letter-blood{display:none;pointer-events:none}
+[data-palette=blackcherry] .kx-letter-host{position:relative}
+[data-palette=blackcherry] .kx-letter-blood{display:block;position:absolute;inset:0;z-index:3;height:100%;width:100%;overflow:visible}
+.kx-letter-blood i{position:absolute;left:var(--drip-x);top:var(--drip-y);width:var(--drip-w);height:var(--drip-l);border-radius:13% 5% 67% 61%;transform-origin:50% 0;transform:scaleY(.75);background:linear-gradient(90deg,#360008 0%,#8a101d 25%,#b82e39 40%,#51040f 72%,#270007);box-shadow:0 1px 2px #220207b3}
+.kx-letter-blood i::before{content:"";position:absolute;inset:4% 56% 16% 23%;border-radius:80%;background:linear-gradient(#f4685c75,transparent)}
+.kx-letter-blood i::after{content:"";position:absolute;top:87%;left:8%;width:84%;height:7px;opacity:0;border-radius:55% 50% 64% 51%;background:radial-gradient(at 35% 35%,#f06059,#9f1529 48%,#2d0208 100%)}
+@media(prefers-reduced-motion:no-preference){
+ .kx-letter-blood i{animation:kx-letter-ooze var(--drip-time) var(--drip-delay) infinite ease-in-out}
+ .kx-letter-blood i::after{animation:kx-letter-fall var(--drip-time) var(--drip-delay) infinite linear}
+}
+@keyframes kx-letter-ooze{0%,100%{transform:scaleY(.43)}60%{transform:scaleY(1)}68%{transform:scaleY(.95)}76%{transform:scaleY(.54)}}
+@keyframes kx-letter-fall{0%,66%{opacity:0;transform:translateY(0) scale(.65)}67%{opacity:1;transform:translateY(1px) scale(.96);animation-timing-function:cubic-bezier(.54,.07,.96,.55)}93%{opacity:.72;transform:translateY(41px) scale(.84,1.15)}100%{opacity:0;transform:translateY(64px) scale(.52,1.2)}}
