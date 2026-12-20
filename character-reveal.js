@@ -544,7 +544,7 @@ const init=()=>{    const container = containerRef.current;
     const applyResize = () => {
       const width = Math.max(1, container.clientWidth);
       const height = Math.max(1, container.clientHeight);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, window.matchMedia("(pointer: coarse)").matches ? 1.35 : 2);
       state.width = width;
       state.height = height;
       state.dpr = dpr;
@@ -811,11 +811,76 @@ return {destroy(){cleanup();canvas.remove()},update(o){Object.assign(settingsRef
 }
 const host=document.getElementById("kxHeroCharacter"),holder=host?.querySelector(".kx-character");if(!holder)return;
 
-let cfg={mode:"normal",dots:6,radius:160};const key="kx-character-reveal-v1";try{Object.assign(cfg,JSON.parse(localStorage.getItem(key)||"{}"))}catch{}
-const reduce=matchMedia("(prefers-reduced-motion: reduce)"),finePointer=matchMedia("(hover: hover) and (pointer: fine)");let instance=null,timer=0,failed=false;
+// A lightweight halftone on touch devices and browsers without WebGL2.
+function mountStillDots(container,initial,onReady){
+ const image=container.querySelector(".kx-character-fallback"),canvas=document.createElement("canvas");
+ const sample=document.createElement("canvas"),layer=document.createElement("canvas");
+ const ctx=canvas.getContext("2d"),sc=sample.getContext("2d",{willReadFrequently:true}),lc=layer.getContext("2d");
+ if(!image||!ctx||!sc||!lc)return null;
+ canvas.className="kx-original-halftone";canvas.setAttribute("aria-hidden","true");container.append(canvas);
+ let opts=initial,preview=null,dim=null,dead=false,ready=false,raf=0,hold=0;
+ function render(){
+  raf=0;if(dead||!dim)return;
+  ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(sample,0,0);
+  if(!preview)return;
+  const{x,y}=preview,r=opts.radius*dim.scale;
+  lc.clearRect(0,0,layer.width,layer.height);
+  lc.globalCompositeOperation="source-over";
+  const soft=lc.createRadialGradient(x,y,r*.24,x,y,r);
+  soft.addColorStop(0,"black");soft.addColorStop(1,"transparent");
+  lc.fillStyle=soft;lc.fillRect(x-r,y-r,r*2,r*2);lc.globalCompositeOperation="source-in";
+  lc.drawImage(image,dim.left,dim.top,dim.w,dim.h);ctx.drawImage(layer,0,0);
+ }
+ function wake(){if(!raf)raf=requestAnimationFrame(render)}
+ function dots(){
+  if(dead||!image.complete||!image.naturalWidth)return;
+  const rect=container.getBoundingClientRect();if(!rect.width||!rect.height)return;
+  const scale=Math.min(devicePixelRatio||1,1.35),W=Math.round(rect.width*scale),H=Math.round(rect.height*scale);
+  canvas.width=sample.width=layer.width=W;canvas.height=sample.height=layer.height=H;
+  const fit=Math.min(W/image.naturalWidth,H/image.naturalHeight);
+  const w=fit*image.naturalWidth,h=fit*image.naturalHeight,left=(W-w)/2,top=H-h;
+  dim={scale,left,top,w,h};sc.drawImage(image,left,top,w,h);
+  const data=sc.getImageData(0,0,W,H).data;
+  const step=Math.max(4,Math.round(opts.dots*scale));sc.clearRect(0,0,W,H);sc.fillStyle=getComputedStyle(document.body).getPropertyValue("--ink").trim()||"#f9e3df";
+  sc.beginPath();for(let y=step/2;y<H;y+=step)for(let x=step/2;x<W;x+=step){
+   const i=(Math.floor(y)*W+Math.floor(x))*4;if(data[i+3]<70)continue;
+   const l=(data[i]*.213+data[i+1]*.715+data[i+2]*.072)/255,r=step*(.13+.33*l);
+   sc.moveTo(x+r,y);sc.arc(x,y,r,0,Math.PI*2);
+  }
+  sc.fill();render();if(!ready){ready=true;onReady()}
+ }
+ function point(e){
+  if(!dim)return;
+  const rect=container.getBoundingClientRect();preview={x:(e.clientX-rect.left)*dim.scale,y:(e.clientY-rect.top)*dim.scale};wake();
+  clearTimeout(hold);if(e.pointerType==="touch")hold=setTimeout(leave,800)
+ }
+ function leave(){preview=null;wake()}
+ function pointerOut(e){if(e.pointerType!=="touch")leave()}
+ const ro=new ResizeObserver(dots);ro.observe(container);
+ image.addEventListener("load",dots);container.addEventListener("pointerdown",point,{passive:true});
+ container.addEventListener("pointermove",point,{passive:true});container.addEventListener("pointerleave",pointerOut,{passive:true});
+ container.addEventListener("pointercancel",leave,{passive:true});queueMicrotask(dots);
+ return {update(next){opts=next;dots()},destroy(){dead=true;ro.disconnect();cancelAnimationFrame(raf);clearTimeout(hold);image.removeEventListener("load",dots);container.removeEventListener("pointerdown",point);container.removeEventListener("pointermove",point);container.removeEventListener("pointerleave",pointerOut);container.removeEventListener("pointercancel",leave);canvas.remove()}};
+}
+let cfg={mode:"halftone",dots:6,radius:160};const key="kx-character-reveal-v1";try{Object.assign(cfg,JSON.parse(localStorage.getItem(key)||"{}"))}catch{}
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");let instance=null,timer=0,failed=false;
 function opts(){const style=getComputedStyle(document.body),color=style.getPropertyValue("--accent").trim()||"#00a878",paper=style.getPropertyValue("--paper").trim()||"#e7eee5";return {dots:Math.max(3,Math.min(12,+cfg.dots||6)),radius:Math.max(60,Math.min(240,+cfg.radius||160)),inkColor:color,paperColor:paper}}
 function reset(){clearTimeout(timer);instance?.destroy();instance=null;holder.classList.remove("kx-rendered")}
-function sync(){if(cfg.mode!=="halftone"||reduce.matches||!finePointer.matches||host.hidden){reset();failed=false;return}if(instance){instance.update(opts());return}if(failed)return;try{instance=mount(holder,opts(),()=>{clearTimeout(timer);holder.classList.add("kx-rendered")});if(!instance)throw Error("WebGL2 unavailable");timer=setTimeout(()=>{if(!holder.classList.contains("kx-rendered")){reset();failed=true}},10000)}catch{reset();failed=true}}
+function sync(){
+ if(cfg.mode!=="halftone"||reduce.matches||host.hidden){reset();failed=false;return}
+ if(instance){instance.update(opts());return}
+ if(failed)return;
+ const ready=()=>{clearTimeout(timer);holder.classList.add("kx-rendered")};
+ const light=()=>mountStillDots(holder,opts(),ready);
+ try{
+  const mobile=matchMedia("(pointer: coarse)").matches;
+  instance=mobile?light():mount(holder,opts(),ready);
+  if(!instance&&!mobile)instance=light();
+  if(!instance){failed=true;return}
+  timer=setTimeout(()=>{if(!holder.classList.contains("kx-rendered")){reset();instance=light();if(!instance)failed=true}},2400)
+ }catch{reset();try{instance=light()}catch{failed=true}}
+}
+
 const page=document.querySelector('.kx-page[aria-label="Artwork"]');if(page){const controls=document.createElement("div");controls.className="kx-character-controls";controls.innerHTML='<h3>Character artwork</h3><label>Show homepage character <input type="checkbox" data-show></label><label>Artwork effect <select><option value="halftone">Halftone reveal</option><option value="normal">Original character</option></select></label><label>Dot size <input type="range" min="3" max="12" step="1"></label><label>Reveal radius <input type="range" min="60" max="240" step="5"></label>';page.prepend(controls);const show=controls.querySelector("[data-show]"),mode=controls.querySelector("select"),[dot,radius]=controls.querySelectorAll('input[type="range"]');try{show.checked=localStorage.getItem("kx-character-visible")!=="false"}catch{show.checked=true}host.hidden=!show.checked;mode.value=cfg.mode;dot.value=cfg.dots;radius.value=cfg.radius;for(const e of [show,mode,dot,radius])e.addEventListener("input",()=>{cfg={mode:mode.value,dots:+dot.value,radius:+radius.value};host.hidden=!show.checked;try{localStorage.setItem(key,JSON.stringify(cfg));localStorage.setItem("kx-character-visible",String(show.checked))}catch{}sync()})}
-reduce.addEventListener?.("change",sync);finePointer.addEventListener?.("change",sync);new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["class"]});new MutationObserver(sync).observe(host,{attributes:true,attributeFilter:["hidden"]});sync();
+reduce.addEventListener?.("change",sync);new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:["class"]});new MutationObserver(sync).observe(host,{attributes:true,attributeFilter:["hidden"]});sync();
 })();
