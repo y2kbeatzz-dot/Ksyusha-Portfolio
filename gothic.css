@@ -108,3 +108,29 @@ body[data-palette=blackcherry] #kxBubbleRoot .bubble-menu .menu-btn:hover{box-sh
 }
 @keyframes kx-letter-ooze{0%,100%{transform:scaleY(.43)}60%{transform:scaleY(1)}68%{transform:scaleY(.95)}76%{transform:scaleY(.54)}}
 @keyframes kx-letter-fall{0%,66%{opacity:0;transform:translateY(0) scale(.65)}67%{opacity:1;transform:translateY(1px) scale(.96);animation-timing-function:cubic-bezier(.54,.07,.96,.55)}93%{opacity:.72;transform:translateY(41px) scale(.84,1.15)}100%{opacity:0;transform:translateY(64px) scale(.52,1.2)}}
+
+/* Blood across the full canvas, not just the title and section dividers. */
+.kx-blood-wall{display:none;pointer-events:none}
+[data-palette=blackcherry] .kx-blood-wall{display:block;position:absolute;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(ellipse at 50% 57%,transparent 37%,#370b1580 100%),url("assets/blood-wall.svg") center/clamp(780px,100%,1900px) 100% no-repeat;opacity:.78}
+[data-palette=blackcherry] main>:nth-child(2n) .kx-blood-wall{transform:scaleX(-1)}
+[data-palette=blackcherry] main>:nth-child(3n) .kx-blood-wall{background-position:center,63% center}
+[data-palette=blackcherry] .kx-blood-rim{opacity:.85}
+[data-palette=blackcherry] .kx-blood-wall::before,[data-palette=blackcherry] .kx-blood-wall::after{content:"";position:absolute;inset:8% auto 0 0;width:19%;pointer-events:none;background:url("assets/blood-ink-still.svg") 100% 0/580px auto repeat-y;opacity:.42;mask-image:linear-gradient(90deg,#000 0%,#000 42%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 42%,transparent 100%)}
+[data-palette=blackcherry] .kx-blood-wall::after{left:auto;right:0;transform:scaleX(-1);top:39%}
+[data-palette=blackcherry] :is(.repo,.skill-grid article,.research-grid article,.gallery button){position:relative}
+[data-palette=blackcherry] :is(.repo,.skill-grid article,.research-grid article,.gallery button)::after{content:"";position:absolute;inset:0 0 auto;height:38px;pointer-events:none;z-index:1;background:url("assets/blood-ink-still.svg") 93% 0/340px auto no-repeat;opacity:.66;clip-path:inset(0 round 4px 14px 0 0);mask-image:linear-gradient(#000 0%,#000 36%,transparent 100%);-webkit-mask-image:linear-gradient(#000 0%,#000 36%,transparent 100%)}
+[data-palette=blackcherry] :is(.repo,.skill-grid article,.research-grid article,.gallery button):is(:hover,:focus-within,.active)::after{height:63px;opacity:1;background-image:url("assets/blood-ink.svg?v=2")}
+[data-palette=blackcherry] #kxBubbleRoot .pill-link::after{content:"";position:absolute;inset:0 0 auto;height:26px;border-radius:inherit;opacity:.85;background:url("assets/blood-ink-still.svg") 100% 0/450px auto no-repeat;pointer-events:none;mask-image:linear-gradient(#000,transparent);-webkit-mask-image:linear-gradient(#000,transparent)}
+[data-palette=blackcherry]:not(.dark)[data-background=gradient]{background:radial-gradient(ellipse at 82% 12%,#cda38a,transparent 48%),radial-gradient(ellipse at 12% 54%,#d2b4a0,transparent 61%),linear-gradient(150deg,#faf1df,#ede5d6 58%,#ded0bf)}
+[data-palette=blackcherry]:not(.dark) .kx-blood-wall{background-image:radial-gradient(ellipse at 50% 58%,transparent 42%,#a95d4c31 100%),url("assets/blood-wall.svg");opacity:.39}
+[data-palette=blackcherry]:not(.dark) .kx-blood-rim{opacity:.58}
+[data-palette=blackcherry]:not(.dark) .blood-art{opacity:.53}
+[data-palette=blackcherry]:not(.dark) .hero h1.kx-v2-effect{filter:drop-shadow(1px 2px 0 #a54a5344)}
+[data-palette=blackcherry]:not(.dark) .pill.primary{color:#fff8e9;background:#781124}
+[data-palette=blackcherry]:not(.dark) .pill.primary:hover{background:#530916}
+[data-palette=blackcherry]:not(.dark) #kxBubbleRoot .bubble-menu-items.fixed{background:#f3e6d7eb}
+[data-palette=blackcherry]:not(.dark) #kxBubbleRoot .bubble-menu-items .pill-link{background:radial-gradient(ellipse at 37% 4%,#f7ead9,transparent 74%),linear-gradient(155deg,#e8d1bc,#d4ae9c);color:#4c1020;border-color:#9a5359;box-shadow:inset 0 1px 1px #fff7ed,0 12px 22px #9a33401f}
+[data-palette=blackcherry]:not(.dark) #kxBubbleRoot .bubble-menu-items .pill-link:hover{background:linear-gradient(155deg,#f6dfcb,#c68883);color:#380914}
+[data-palette=blackcherry]:not(.dark) #kxBubbleRoot .pill-label img{filter:brightness(.26) sepia(1) saturate(3.3) hue-rotate(310deg)}
+@media(max-width:760px){[data-palette=blackcherry] .kx-blood-wall{background-size:auto,780px 100%;opacity:.67}[data-palette=blackcherry]:not(.dark) .kx-blood-wall{opacity:.3}}
+@media(prefers-reduced-motion:reduce){[data-palette=blackcherry] :is(.repo,.skill-grid article,.research-grid article,.gallery button):is(:hover,:focus-within,.active)::after{background-image:url("assets/blood-ink-still.svg")}}

@@ -18,7 +18,10 @@
     const rim=document.createElement("div");
     rim.className="kx-blood-rim";
     rim.setAttribute("aria-hidden","true");
-    rims.set(host,rim); host.prepend(rim);
+    const wall=document.createElement("div");
+    wall.className="kx-blood-wall";
+    wall.setAttribute("aria-hidden","true");
+    rims.set(host,rim);host.prepend(rim,wall);
     if(!host.matches(".hero")){
       host.classList.add("kx-blood-host");
       if(observer) observer.observe(host);else rim.classList.add("is-live");
