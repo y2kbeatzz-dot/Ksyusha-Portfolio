@@ -72,3 +72,21 @@ html.kx-calico-drawn body[data-palette=blackcherry]>.kx-blood-cursor-trace{displ
 .kx-blood-cursor-trace i{position:absolute;opacity:0;width:5px;height:7px;border-radius:55% 50% 65% 65%;background:radial-gradient(at 31% 32%,#ff6b68,#a91329 43%,#47020c 85%);box-shadow:0 0 4px #a31329}
 [data-palette=blackcherry] .portfolio-cursor,[data-palette=blackcherry] .portfolio-cursor-trail{color:#b81229;border-color:#e93d48}
 @media(prefers-reduced-motion:reduce),(pointer:coarse){.kx-blood-cursor-trace{display:none!important}}
+
+/* Wet section edges with pointer/tap reactions. Decoration never takes input. */
+.kx-blood-rim,.kx-blood-splash{display:none;pointer-events:none}
+[data-palette=blackcherry] .kx-blood-rim{display:block;position:absolute;z-index:0;left:0;right:0;top:0;height:clamp(74px,10vw,160px);overflow:hidden;opacity:.62;background:radial-gradient(ellipse 110px 34px at var(--rim-x,50%) 0%,rgb(232 31 57 / var(--rim-light,0)),transparent 100%),url("assets/blood-ink-still.svg") var(--rim-offset,50%) top/max(100%,880px) auto no-repeat;mask-image:linear-gradient(#000 0%,#000 38%,transparent 100%);-webkit-mask-image:linear-gradient(#000 0%,#000 38%,transparent 100%)}
+[data-palette=blackcherry] .kx-blood-rim.is-live{background-image:radial-gradient(ellipse 110px 34px at var(--rim-x,50%) 0%,rgb(232 31 57 / var(--rim-light,0)),transparent 100%),url("assets/blood-ink.svg?v=2")}
+[data-palette=blackcherry] :is(.hero,.kx-blood-host){position:relative;isolation:isolate}
+[data-palette=blackcherry] .kx-blood-host>.kx-blood-rim{z-index:-1}
+[data-palette=blackcherry] .kx-blood-host:nth-child(2n)>.kx-blood-rim{--rim-offset:100%}
+[data-palette=blackcherry] .kx-blood-host:nth-child(3n)>.kx-blood-rim{--rim-offset:5%}
+[data-palette=blackcherry] .hero>.kx-blood-rim{background-image:radial-gradient(ellipse 128px 35px at var(--rim-x,50%) 0%,rgb(232 31 57 / var(--rim-light,0)),transparent 100%);z-index:0}
+[data-palette=blackcherry]:not(.dark) .kx-blood-rim{opacity:.3}
+[data-palette=blackcherry] .kx-blood-splash{display:block;position:fixed;inset:0;overflow:hidden;z-index:15}
+.kx-blood-splash i{position:absolute;left:0;top:0;opacity:0;border-radius:56% 46% 55% 49%;background:radial-gradient(ellipse at 29% 28%,#ff7674 0%,#bb2738 35%,#630917 72%,#300209 100%);box-shadow:0 0 2px #430411}
+@media(max-width:760px){[data-palette=blackcherry] .kx-blood-rim{height:94px;background-size:auto,900px auto}}
+@media(prefers-reduced-motion:reduce){
+ [data-palette=blackcherry] .kx-blood-rim.is-live{background-image:url("assets/blood-ink-still.svg")}
+ [data-palette=blackcherry] .hero>.kx-blood-rim,[data-palette=blackcherry] .kx-blood-splash{display:none!important}
+}
