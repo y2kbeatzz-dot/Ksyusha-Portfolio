@@ -40,3 +40,27 @@ body[data-juice-video] :is(#home,.section){background:color-mix(in srgb,var(--pa
 @media(max-width:680px){body[data-look=juice] #home::before{inset:20% 0 0 29%;opacity:.32;background-position:center 85%;background-size:contain}.kx-juice-letter{margin-bottom:.55rem}}
 @media(prefers-reduced-motion:reduce){#kxJuiceWallpaper{display:none!important}}
 body[data-juice-video] #personalWallpaper{visibility:hidden}
+
+/* 999 print details: visually ghosted stamps, with the real quotes in the reading order. */
+.kx-999-ghost,.kx-999-quote{display:none}
+body[data-look=juice] .section{position:relative;isolation:isolate}
+body[data-look=juice] .kx-999-ghost{display:grid;justify-items:center;position:absolute;z-index:-1;top:clamp(.5rem,4vw,3.5rem);right:clamp(14px,6vw,100px);width:clamp(120px,28vw,400px);transform:rotate(-9deg);color:var(--accent);opacity:.15;pointer-events:none;user-select:none}
+body[data-look=juice] .kx-999-ghost b{font:900 clamp(4.2rem,15vw,13rem)/.82 Georgia,serif;letter-spacing:-.095em;color:transparent;-webkit-text-stroke:1px var(--accent);margin-inline-end:.09em}
+body[data-look=juice] .kx-999-ghost i{position:absolute;top:19%;left:-10%;width:31%;aspect-ratio:1.39;background:currentColor;mask:var(--kx-999-mark) center/contain no-repeat;-webkit-mask:var(--kx-999-mark) center/contain no-repeat}
+body[data-look=juice] .kx-999-ghost small{margin-top:.6rem;color:currentColor;font:800 clamp(.61rem,1.4vw,.87rem)/1 ui-monospace,monospace;letter-spacing:.22em;white-space:nowrap}
+.kx-999-rose{--kx-999-mark:url("assets/999-rose.svg")}
+.kx-999-tape{--kx-999-mark:url("assets/999-tape.svg")}
+.kx-999-wings{--kx-999-mark:url("assets/999-wings.svg")}
+.kx-999-split{--kx-999-mark:url("assets/999-split.svg")}
+body[data-look=juice] #home .kx-999-ghost{top:auto;bottom:11%;right:8%;width:clamp(100px,24vw,320px);transform:rotate(12deg)}
+body[data-look=juice] #work .kx-999-ghost{top:1.6rem;transform:rotate(12deg)}
+body[data-look=juice] #skills .kx-999-ghost{right:10%;top:.65rem;transform:rotate(-14deg)}
+body[data-look=juice] #about .kx-999-ghost{right:9%;transform:rotate(-6deg)}
+body[data-look=juice] #security .kx-999-ghost{transform:rotate(8deg);top:1.2rem}
+body[data-look=juice] .kx-999-quote{display:block;width:fit-content;max-width:min(100%,34rem);margin:.15rem 0 1.125rem;padding:.16rem 0 .16rem .75rem;border-inline-start:2px solid var(--accent)}
+body[data-look=juice] #home .kx-999-quote{margin:.95rem 0 0}
+.kx-999-quote blockquote{margin:0 0 .28rem;font:italic 650 clamp(.92rem,2vw,1.2rem)/1.35 Georgia,serif;color:var(--ink)}
+.kx-999-quote figcaption{color:var(--muted);font:700 .68rem/1.45 ui-monospace,monospace;letter-spacing:.065em}
+.kx-999-quote a,.kx-999-meaning a{color:var(--accent);text-decoration:underline;text-underline-offset:.23em}
+.kx-juice-letter .kx-999-meaning{margin:.65rem 0 .4rem;font:normal .85rem/1.45 system-ui}
+@media(max-width:680px){body[data-look=juice] .kx-999-ghost{opacity:.105;top:1.5rem;right:1.2rem}body[data-look=juice] #home .kx-999-ghost{bottom:16%;right:1.15rem}}
