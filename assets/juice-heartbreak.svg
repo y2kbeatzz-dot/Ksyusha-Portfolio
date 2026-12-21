@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560">
+<defs><radialGradient id="wash"><stop stop-color="#f9a3a7" stop-opacity=".32"/><stop offset="1" stop-color="#c32d50" stop-opacity="0"/></radialGradient><linearGradient id="pin" x1=".1" y1=".12" x2=".88" y2=".9"><stop stop-color="#f9a3a7"/><stop offset="1" stop-color="#c32d50"/></linearGradient></defs>
+<circle cx="280" cy="280" r="258" fill="url(#wash)"/>
+<g fill="none" stroke="url(#pin)" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="280" cy="280" r="221" stroke-width="1.6" opacity=".48"/><circle cx="280" cy="280" r="206" stroke-width="1.2" stroke-dasharray="2 9" opacity=".48"/>
+<path d="M143 123l11-13 11 13-11 13zm259 301 11-13 11 13-11 13zM96 323h29m-14-14v29m344-68h27m-13-13v27M333 83h18m-9-9v18" stroke-width="2" opacity=".7"/>
+
+<path d="M268 198q-32-46-76-45-79 0-78 79 0 38 31 72l121 113-12-93 34-36-25-29 15-47m15-17q31-42 73-42 79 0 78 79 0 38-31 72L285 422l-12-95 35-36-28-33 14-53" stroke-width="6" fill="#df53642a"/>
+<path d="M100 390q118-8 211-33 67-17 133-68m-243 82q-43-14-69-43 43 2 82 37m90-14q20-28 61-38-14 25-37 34" stroke-width="3"/>
+<path d="M444 285q-21 0-20-21-30-14-16-44 30-2 41 18 33-10 46 18-8 28-51 29zm-13-28q22-19 42-2-8 20-26 16" stroke-width="2.5"/>
+<path d="M111 181l-22-6m32-19-12-16m363 178 18 10m-33 6 7 17M259 449l-6 16m45-22 5 17" stroke-width="2.2"/>
+
+</g>
+<text x="280" y="511" fill="#f9a3a7" opacity=".83" text-anchor="middle" font-family="Georgia,serif" font-size="20" letter-spacing="11">999</text></svg>

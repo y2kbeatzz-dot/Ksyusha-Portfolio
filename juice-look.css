@@ -1,0 +1,42 @@
+.kx-juice-only,.kx-juice-option{display:none!important}
+body[data-look=juice] .kx-juice-only,body[data-look=juice] .appearance-panel .kx-juice-option{display:block!important}
+body[data-look=juice] .appearance-panel :is(.swatches,label:has([data-setting="custom"]),label:has([data-setting="accent"]),label:has([data-setting="rgb"]),label:has([data-setting="speed"])){display:none!important}
+body[data-look=juice]{--juice-art:url("assets/juice-love.svg");--juice-glow:#fa62a8}
+body[data-look=juice][data-juice-style=heartbreak]{--juice-art:url("assets/juice-heartbreak.svg");--juice-glow:#dd4f66}
+body[data-look=juice][data-juice-style=midnight]{--juice-art:url("assets/juice-midnight.svg");--juice-glow:#8562f8}
+body[data-look=juice] header{border-bottom:1px solid var(--line);background:var(--paper)}
+body[data-look=juice] #home{isolation:isolate;border-inline:1px solid var(--line);background:radial-gradient(ellipse at 84% 35%,color-mix(in srgb,var(--juice-glow) 23%,transparent),transparent 58%),var(--paper)}
+body[data-look=juice] #home::before{content:"";position:absolute;z-index:-1;inset:1% 0 0 45%;background:var(--juice-art) center 28%/min(100%,560px) auto no-repeat;opacity:.60;pointer-events:none}
+body[data-look=juice]:not(.dark) #home::before{opacity:.46}
+body[data-look=juice] .section{border-top:1px solid var(--line)}
+body[data-look=juice] .hero-meta,body[data-look=juice] .hero-bottom{border-block:1px solid var(--line);padding-block:.65rem}
+body[data-look=juice] .kx-juice-kicker{margin:0 0 1rem;color:var(--accent);font:750 .69rem/1.4 ui-monospace,monospace;letter-spacing:.12em}
+.kx-juice-kicker span{font-size:1.2rem;vertical-align:middle;margin-right:.35rem}
+#kxJuiceDeck{max-width:28rem;margin:1.15rem 0 .6rem;padding:.72rem .9rem;border:1px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--panel) 85%,var(--paper))}
+.kx-juice-deck-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.kx-juice-deck-top div{display:grid;gap:.22rem}
+.kx-juice-deck-top span,#kxJuiceStatus,.kx-juice-letter span{font:650 .67rem/1.4 ui-monospace,monospace;letter-spacing:.075em;color:var(--muted)}
+.kx-juice-deck-top strong{color:var(--ink);font-size:1.12rem}
+.kx-juice-deck-top .kx-juice-chip{border:1px solid var(--line);border-radius:50%;color:var(--accent);font-size:.9rem;padding:.6rem;line-height:1}
+.kx-juice-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.38rem .55rem;margin-top:.5rem}
+.kx-juice-controls :is(a,button){min-height:44px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:.45rem .7rem;color:var(--ink);font:650 .8rem/1.2 system-ui;text-decoration:none}
+.kx-juice-controls button{cursor:pointer}.kx-juice-controls button[hidden]{display:none}
+.kx-juice-controls :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#kxJuiceStatus:empty{display:none}#kxJuiceStatus{margin:.4rem 0 0}
+.kx-juice-letter{max-width:28rem;color:var(--ink);padding:.4rem .75rem;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+.kx-juice-letter summary{cursor:pointer;font-weight:650;min-height:36px;align-content:center}
+.kx-juice-letter p{font-family:Georgia,serif;margin:0 0 .4rem;color:var(--ink)}
+#kxJuiceWarning{width:min(480px,calc(100vw - 26px));box-sizing:border-box;padding:1rem;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink)}
+#kxJuiceWarning::backdrop{background:#120a17b0}
+#kxJuiceWarning h2{margin:.25rem 0 .6rem;font:750 clamp(1.2rem,5vw,1.8rem)/1.1 system-ui}
+#kxJuiceWarning p{line-height:1.45}
+#kxJuiceWallpaper{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:0;background:#130b1a}
+#kxJuiceWallpaper[hidden]{display:none}
+#kxJuiceWallpaper iframe{position:absolute;top:50%;left:50%;width:max(100vw,177.78vh);height:max(56.25vw,100vh);transform:translate(-50%,-50%);border:0;pointer-events:none}
+body[data-juice-video]{isolation:isolate}
+body[data-juice-video] #kxJuiceWallpaper{opacity:1}
+body[data-juice-video] #kxJuiceWallpaper::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--paper) 60%,transparent)}
+body[data-juice-video] :is(#home,.section){background:color-mix(in srgb,var(--paper) 75%,transparent)!important}
+@media(max-width:680px){body[data-look=juice] #home::before{inset:20% 0 0 29%;opacity:.32;background-position:center 85%;background-size:contain}.kx-juice-letter{margin-bottom:.55rem}}
+@media(prefers-reduced-motion:reduce){#kxJuiceWallpaper{display:none!important}}
+body[data-juice-video] #personalWallpaper{visibility:hidden}

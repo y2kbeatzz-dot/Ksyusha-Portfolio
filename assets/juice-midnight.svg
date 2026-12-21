@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 560">
+<defs><radialGradient id="wash"><stop stop-color="#c2abff" stop-opacity=".32"/><stop offset="1" stop-color="#5c61cb" stop-opacity="0"/></radialGradient><linearGradient id="pin" x1=".1" y1=".12" x2=".88" y2=".9"><stop stop-color="#c2abff"/><stop offset="1" stop-color="#5c61cb"/></linearGradient></defs>
+<circle cx="280" cy="280" r="258" fill="url(#wash)"/>
+<g fill="none" stroke="url(#pin)" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="280" cy="280" r="221" stroke-width="1.6" opacity=".48"/><circle cx="280" cy="280" r="206" stroke-width="1.2" stroke-dasharray="2 9" opacity=".48"/>
+<path d="M143 123l11-13 11 13-11 13zm259 301 11-13 11 13-11 13zM96 323h29m-14-14v29m344-68h27m-13-13v27M333 83h18m-9-9v18" stroke-width="2" opacity=".7"/>
+
+<path d="M280 109q75 0 127 53a184 184 0 0 1-260 260 179 179 0 0 0 133-313Z" stroke-width="5" fill="#8875e52b"/>
+<circle cx="280" cy="285" r="132" stroke-width="1.7" opacity=".7"/><circle cx="280" cy="285" r="114" stroke-width=".9" opacity=".55"/><circle cx="280" cy="285" r="94" stroke-width=".9" opacity=".55"/>
+<path d="M280 354l-68-65q-24-23-5-44 26-30 73 9 48-39 73-9 19 21-5 44z" stroke-width="4" fill="#9a7bff22"/>
+<ellipse cx="280" cy="285" rx="217" ry="53" transform="rotate(-24 280 285)" stroke-width="1.3" opacity=".73"/>
+<path d="M191 143l7 21 21 7-21 6-7 21-6-21-21-6 21-7zM418 179l6 16 16 5-16 6-6 16-5-16-16-6 16-5z" stroke-width="2"/>
+<circle cx="121" cy="375" r="6" fill="#c7aeff"/><circle cx="413" cy="382" r="5" fill="#c7aeff"/>
+
+</g>
+<text x="280" y="511" fill="#c2abff" opacity=".83" text-anchor="middle" font-family="Georgia,serif" font-size="20" letter-spacing="11">999</text></svg>
