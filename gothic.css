@@ -563,3 +563,7 @@ body[data-look=angels] :is(#about,#work,#skills,#security).section::before{opaci
  .kx-symbol-atlas img{width:27px}
 }
 @media(max-width:355px){.kx-symbol-atlas ul{grid-template-columns:1fr}}
+
+/* Keep the original glyphs legible even while an old text overlay unmounts. */
+body[data-look=angels] :is(#home h1,#home .cyrillic,.section-head h2) > :is(.kx-tech-host,.kx-glitch-react-host,.kx-custom-text-canvas,.kx-real-mesh-host){display:none!important}
+body[data-look=angels] :is(#home h1,#home .cyrillic,.section-head h2) > span{visibility:visible!important;opacity:1!important}
