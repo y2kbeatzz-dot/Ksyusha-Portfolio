@@ -1,0 +1,16 @@
+#kxWelcome{box-sizing:border-box;width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);box-shadow:0 16px 70px #0007}
+#kxWelcome::backdrop{background:#1215209e}
+.kx-welcome-inner{padding:clamp(15px,5vw,26px)}
+.kx-welcome-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.kx-welcome-top p{margin:0;color:var(--accent);font:750 .75rem/1.3 ui-monospace,monospace;letter-spacing:.14em}
+#kxWelcomeTitle{color:var(--ink);font:750 clamp(1.55rem,5vw,2.25rem)/1.08 system-ui;margin:.5rem 0}
+#kxWelcomeIntro{margin:.55rem 0 1rem;color:var(--muted);line-height:1.45}
+.kx-welcome-options{display:grid;gap:.5rem}
+.kx-welcome-options :is(a,button){text-align:left;display:grid;gap:.25rem;min-width:0;padding:.65rem .8rem;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font:inherit}
+.kx-welcome-options strong{display:flex;justify-content:space-between;gap:.5rem;font-size:.94rem}
+.kx-welcome-options small{color:var(--muted);font-size:.83rem;line-height:1.35}
+#kxWelcome button{cursor:pointer}
+#kxWelcome :is(a,button):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kx-welcome-top button,.kx-welcome-continue{min-height:44px;padding:.5rem .85rem;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:var(--panel);font:700 .85rem/1.25 system-ui}
+.kx-welcome-top button{min-width:44px;font-size:1.3rem}
+.kx-welcome-continue{margin-top:.85rem;border-color:var(--accent)}

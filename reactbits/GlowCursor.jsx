@@ -313,6 +313,7 @@ const GlowCursor = ({
   blendMode,
   maxDevicePixelRatio = 2,
   enabled = true,
+  onReady,
   children,
   className = '',
   style,
@@ -321,6 +322,8 @@ const GlowCursor = ({
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const settingsRef = useRef(null);
+  const readyRef = useRef(onReady);
+  readyRef.current = onReady;
   settingsRef.current = {
     color: String(color),
     secondaryColor: secondaryColor ? String(secondaryColor) : '',
@@ -837,6 +840,10 @@ const GlowCursor = ({
       }
       step(s, dt);
       render(s);
+      if (!displayed && !gl.isContextLost()) {
+        displayed = true;
+        readyRef.current?.(true);
+      }
 
       const quiet = now - state.active > s.linger * 1200 + (s.quality === 'low' ? 350 : 900);
       const resting = Math.hypot(state.emitter.vx, state.emitter.vy) < 1;
@@ -851,6 +858,13 @@ const GlowCursor = ({
 
     const wake = () => {
       if (!raf && alive && visible && !document.hidden) raf = requestAnimationFrame(frame);
+    };
+
+    let displayed = false;
+    const onContextLost = () => {
+      alive = false;
+      cancelAnimationFrame(raf);
+      readyRef.current?.(false);
     };
 
     const onPointerMove = event => {
@@ -916,6 +930,7 @@ const GlowCursor = ({
       }
     });
     intersection.observe(container);
+    canvas.addEventListener('webglcontextlost', onContextLost);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
@@ -924,6 +939,8 @@ const GlowCursor = ({
     blank();
 
     return () => {
+      readyRef.current?.(false);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
       alive = false;
       cancelAnimationFrame(raf);
       resizeObserver.disconnect();

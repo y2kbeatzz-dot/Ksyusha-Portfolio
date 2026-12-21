@@ -22,9 +22,31 @@ const dialog=q('.kx-card-dialog');if(dialog){const box=mount(dialog,'kx3-menu');
 const settings=q('.kx-page[aria-label="Performance & reset"]');if(settings){const reset=q('[data-reset]',settings);if(reset){const h=mount(settings,'kx3-hold');root(h).render(<HoldButton holdTime={2000} fillColor="#00a878" backgroundColor="#174735" doneLabel="Reset complete" onHold={()=>reset.click()}>Hold 2 seconds to reset appearance</HoldButton>);}}
 const appearance=q('.kx-page[aria-label="Appearance"]');if(appearance){const g=mount(appearance,'kx3-glass');g.innerHTML='<h3>Liquid Glass finishes</h3><label>Reflection <input type="range" min="0" max="100" value="30" data-glass="reflection"></label><label>Saturation <input type="range" min="80" max="220" value="155" data-glass="saturation"></label><label>Edge highlight <input type="range" min="0" max="100" value="45" data-glass="edge"></label>';for(const e of g.querySelectorAll('input')){const k='kx-glass-'+e.dataset.glass;try{e.value=localStorage.getItem(k)||e.value}catch{}const apply=()=>{document.body.style.setProperty('--'+k,e.value+'%');try{localStorage.setItem(k,e.value)}catch{}};e.oninput=apply;apply()}const reset=q('[data-reset]');reset?.addEventListener('click',()=>{for(const [i,e] of [...g.querySelectorAll('input')].entries()){e.value=[30,155,45][i];e.oninput()}})}
 
-const glowHost=mount(document.body,'kx-glow-pro');glowHost.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:3';
-const glowQuality='low';
-function Cursor(){const [state,E]=useState({enabled:false,quality:glowQuality});useEffect(()=>{const pointer=matchMedia('(pointer:fine)');const tick=()=>E(old=>{const enabled=!document.hidden&&!reduce.matches&&pointer.matches&&!!q('#kxTrail')?.checked;return old.enabled===enabled&&old.quality===glowQuality?old:{enabled,quality:glowQuality}});tick();document.addEventListener('input',tick);document.addEventListener('change',tick);document.addEventListener('visibilitychange',tick);window.addEventListener('kx-glow-change',tick);reduce.addEventListener('change',tick);pointer.addEventListener('change',tick);return()=>{document.removeEventListener('input',tick);document.removeEventListener('change',tick);document.removeEventListener('visibilitychange',tick);window.removeEventListener('kx-glow-change',tick);reduce.removeEventListener('change',tick);pointer.removeEventListener('change',tick)}},[]);useEffect(()=>{document.documentElement.classList.toggle('kx-react-glow-active',state.enabled);return()=>document.documentElement.classList.remove('kx-react-glow-active')},[state.enabled]);return state.enabled?<GlowCursor color={accent()} quality={state.quality} maxDevicePixelRatio={.75} linger={.7} glow={1.05} followSpeed={.9} style={{width:'100%',height:'100%'}}/>:null}root(glowHost).render(<Cursor/>);
+const glowHost=mount(document.body,'kx-glow-pro');
+glowHost.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:14';
+glowHost.setAttribute('aria-hidden','true');
+function Cursor(){
+  const [state,setState]=useState({enabled:false,color:'#b52448',theme:'dark'});
+  useEffect(()=>{
+    const pointer=matchMedia('(pointer:fine)'), checkbox=q('#kxTrail');
+    const sync=()=>{
+      const enabled=!document.hidden&&!reduce.matches&&pointer.matches&&!!checkbox?.checked;
+      const color=accent(), theme=document.body.classList.contains('dark')?'dark':'light';
+      setState(old=>old.enabled===enabled&&old.color===color&&old.theme===theme?old:{enabled,color,theme});
+    };
+    const cleanup=[];
+    const listen=(target,event)=>{target?.addEventListener(event,sync);cleanup.push(()=>target?.removeEventListener(event,sync))};
+    listen(checkbox,'input');listen(document,'change');listen(document,'visibilitychange');listen(document,'kx-look-change');
+    listen(window,'kx-glow-change');listen(pointer,'change');listen(reduce,'change');
+    const appearance=new MutationObserver(sync);
+    appearance.observe(document.body,{attributes:true,attributeFilter:['data-palette','class']});
+    sync();
+    return()=>{appearance.disconnect();cleanup.forEach(stop=>stop())};
+  },[]);
+  const ready=useRef(value=>document.documentElement.classList.toggle('kx-react-glow-active',value));
+  return state.enabled?<GlowCursor onReady={ready.current} color={state.color} theme={state.theme} quality="high" maxDevicePixelRatio={.85} linger={1.4} trailWidth={5} glow={1.25} followSpeed={.72} style={{width:'100%',height:'100%'}}/>:null
+}
+root(glowHost).render(<Cursor/>);
 
 const glitchRoots=new Map();
 function GlitchOverlay({el,text}){const [settings,S]=useState({speed:.5,intensity:.5,offset:10,mode:'slices',trigger:'hover'});useEffect(()=>{const sync=()=>{const s=getComputedStyle(el);const read=(id,d)=>Number(q(id)?.value??d);S({speed:read('#kxV2Speed',5)/10,intensity:read('#kxV2Intensity',1)/2,offset:read("#kxGlitchOffset",10),mode:q('#kxGlitchMode')?.value||'slices',trigger:q('#kxGlitchTrigger')?.value||(matchMedia('(hover: hover)').matches?'hover':'click'),color:el.dataset.kxGlitchColor||s.color,fontSize:s.fontSize,fontWeight:s.fontWeight})};sync();const t=setInterval(sync,300);return()=>clearInterval(t)},[el]);return <span className="kx-glitch-tilt" onPointerMove={e=>{const h=e.currentTarget,b=h.getBoundingClientRect();if(!q('#kxGlitchTilt')?.checked||!matchMedia('(hover: hover)').matches)return;h.style.setProperty('--g-x',((e.clientX-b.left)/Math.max(b.width,1)-.5)*18+'deg');h.style.setProperty('--g-y',(-((e.clientY-b.top)/Math.max(b.height,1)-.5)*14)+'deg')}} onPointerLeave={e=>{e.currentTarget.style.removeProperty('--g-x');e.currentTarget.style.removeProperty('--g-y')}}><GlitchText {...settings} shadowColors={['#ff0000','#00ffff']} enableShadows={true}>{text}</GlitchText></span>}
